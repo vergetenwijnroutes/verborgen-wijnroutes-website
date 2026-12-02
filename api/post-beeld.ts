@@ -1,0 +1,350 @@
+// Vercel-functie: /api/post-beeld
+//
+// Maakt een Instagram-beeld (1080 × 1350, PNG) in de huisstijl "Het Reisblad":
+// krantenpapier, label in mono met haarlijn, grote kop in Newsreader met een
+// cursief accent in Kallmet-rood, optioneel een korte tekstregel, en de foto als
+// licht gekantelde afdruk met bijschrift "Fig. 1 …" op de witte rand.
+//
+// Querystring:
+//   titel       verplicht   kop in drukinkt
+//   foto        verplicht   absolute https-URL van een afbeelding op verborgenwijnroutes.nl
+//   bijschrift  verplicht   tekst na "Fig. 1" (foto's altijd met bijschrift)
+//   label       optioneel   klein in hoofdletters bovenaan, met lijn eronder
+//   accent      optioneel   cursief in Kallmet-rood, onder de titel
+//   tekst       optioneel   korte tekstregel onder de kop
+//
+// Voorbeeld:
+//   /api/post-beeld?label=Nieuw&titel=Wijn%20in&accent=Tirana&bijschrift=Wijnbar%20Vena%2C%20Tirana.
+//     &foto=https%3A%2F%2Fverborgenwijnroutes.nl%2F_astro%2F…
+//
+// Deze functie draait los van de statische Astro-build en raakt de site en de
+// gereserveerde paden (/reis/, /data/, /images/) niet. Foto's uit die paden
+// (reisconcepten van klanten) en uit /api/ zelf worden geweigerd.
+
+import { readFileSync } from 'node:fs';
+import { ImageResponse } from '@vercel/og';
+import sharp from 'sharp';
+
+const BREEDTE = 1080;
+const HOOGTE = 1350;
+
+// Huisstijl (zie src/styles/global.css)
+const KLEUR = {
+  papier: '#F4F0E8',
+  inkt: '#1E1C19',
+  inktZacht: '#3D3934',
+  rood: '#8E2B22',
+  potlood: '#8A857C',
+  olijf: '#5C5F48',
+  afdruk: '#FBF9F4',
+};
+
+const TOEGESTANE_HOSTS = new Set(['verborgenwijnroutes.nl', 'www.verborgenwijnroutes.nl']);
+const GEWEIGERDE_PADEN = ['/reis/', '/data/', '/images/', '/api/'];
+const MAX_FOTO_BYTES = 15 * 1024 * 1024;
+const MAX_DOORVERWIJZINGEN = 3;
+
+const MAX_LENGTE = { label: 48, titel: 90, accent: 60, tekst: 180, bijschrift: 70 } as const;
+
+// ---------- Lettertypes (Fontsource, statische woff: Satori leest geen woff2) ----------
+
+const lettertype = (pakket: string, bestand: string) =>
+  readFileSync(new URL(`../node_modules/@fontsource/${pakket}/files/${bestand}`, import.meta.url));
+
+const fonts = [
+  ...['latin', 'latin-ext'].flatMap((subset) => [
+    { name: 'Newsreader', weight: 400, style: 'normal', data: lettertype('newsreader', `newsreader-${subset}-400-normal.woff`) },
+    { name: 'Newsreader', weight: 400, style: 'italic', data: lettertype('newsreader', `newsreader-${subset}-400-italic.woff`) },
+    { name: 'IBM Plex Mono', weight: 400, style: 'normal', data: lettertype('ibm-plex-mono', `ibm-plex-mono-${subset}-400-normal.woff`) },
+    { name: 'IBM Plex Mono', weight: 500, style: 'normal', data: lettertype('ibm-plex-mono', `ibm-plex-mono-${subset}-500-normal.woff`) },
+  ]),
+] as const;
+
+// ---------- Hulpjes ----------
+
+class Fout extends Error {
+  status: number;
+  constructor(status: number, bericht: string) {
+    super(bericht);
+    this.status = status;
+  }
+}
+
+type Stijl = Record<string, string | number>;
+type Knoop = { type: string; props: { style?: Stijl; children?: unknown; [sleutel: string]: unknown } };
+
+// Een element zonder JSX, in de vorm die Satori verwacht
+const h = (type: string, props: Knoop['props'], ...children: unknown[]): Knoop => ({
+  type,
+  props: { ...props, children: children.length === 1 ? children[0] : children },
+});
+
+function veld(params: URLSearchParams, naam: keyof typeof MAX_LENGTE, verplicht: boolean): string {
+  const waarde = (params.get(naam) ?? '').replace(/\s+/g, ' ').trim();
+  if (!waarde && verplicht) throw new Fout(400, `Parameter "${naam}" ontbreekt.`);
+  if (waarde.length > MAX_LENGTE[naam]) {
+    throw new Fout(400, `Parameter "${naam}" is te lang (maximaal ${MAX_LENGTE[naam]} tekens).`);
+  }
+  return waarde;
+}
+
+function controleerFotoUrl(invoer: string): URL {
+  let url: URL;
+  try {
+    url = new URL(invoer);
+  } catch {
+    throw new Fout(400, 'Parameter "foto" is geen geldige absolute URL.');
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port || !TOEGESTANE_HOSTS.has(url.hostname)) {
+    throw new Fout(400, 'Alleen foto\'s van https://verborgenwijnroutes.nl zijn toegestaan.');
+  }
+  let pad: string;
+  try {
+    pad = decodeURIComponent(url.pathname).toLowerCase();
+  } catch {
+    throw new Fout(400, 'Parameter "foto" heeft een ongeldig pad.');
+  }
+  if (GEWEIGERDE_PADEN.some((p) => pad.startsWith(p) || pad === p.slice(0, -1))) {
+    throw new Fout(400, 'Foto\'s uit /reis/, /data/, /images/ en /api/ zijn niet toegestaan.');
+  }
+  return url;
+}
+
+// Haalt de foto op; doorverwijzingen worden alleen gevolgd binnen verborgenwijnroutes.nl
+async function haalFoto(url: URL): Promise<Buffer> {
+  let huidig = url;
+  for (let stap = 0; stap <= MAX_DOORVERWIJZINGEN; stap++) {
+    let antwoord: Response;
+    try {
+      antwoord = await fetch(huidig, { redirect: 'manual', signal: AbortSignal.timeout(10_000) });
+    } catch {
+      throw new Fout(502, 'De foto kon niet worden opgehaald.');
+    }
+    if (antwoord.status >= 300 && antwoord.status < 400) {
+      const locatie = antwoord.headers.get('location');
+      if (!locatie) throw new Fout(502, 'De foto verwijst door zonder adres.');
+      huidig = controleerFotoUrl(new URL(locatie, huidig).href);
+      continue;
+    }
+    if (!antwoord.ok) throw new Fout(400, `De foto kon niet worden opgehaald (status ${antwoord.status}).`);
+    if (!(antwoord.headers.get('content-type') ?? '').startsWith('image/')) {
+      throw new Fout(400, 'De URL in "foto" is geen afbeelding.');
+    }
+    if (Number(antwoord.headers.get('content-length') ?? 0) > MAX_FOTO_BYTES) {
+      throw new Fout(400, 'De foto is te groot.');
+    }
+    const data = Buffer.from(await antwoord.arrayBuffer());
+    if (data.byteLength > MAX_FOTO_BYTES) throw new Fout(400, 'De foto is te groot.');
+    return data;
+  }
+  throw new Fout(400, 'De foto verwijst te vaak door.');
+}
+
+// Satori leest geen WebP/AVIF (de site levert die wel): altijd omzetten naar JPEG
+async function naarDataUri(data: Buffer): Promise<string> {
+  try {
+    const jpeg = await sharp(data)
+      .rotate()
+      .resize(1400, 1400, { fit: 'inside', withoutEnlargement: true })
+      .flatten({ background: KLEUR.afdruk })
+      .jpeg({ quality: 88, mozjpeg: true })
+      .toBuffer();
+    return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
+  } catch {
+    throw new Fout(400, 'De foto kon niet worden gelezen.');
+  }
+}
+
+// ---------- Maatvoering ----------
+
+const TEKSTBREEDTE = BREEDTE - 2 * 84;
+const MIN_FOTOVLAK = 560; // ruimte die minstens overblijft voor de afdruk (incl. marges)
+
+// Ruwe schatting van het aantal regels (gemiddelde letterbreedte in em)
+function regels(tekst: string, grootte: number, letterbreedte: number, breedte = TEKSTBREEDTE): number {
+  if (!tekst) return 0;
+  const perRegel = Math.max(8, Math.floor(breedte / (grootte * letterbreedte)));
+  let aantal = 1;
+  let lengte = 0;
+  for (const woord of tekst.split(' ')) {
+    const nieuw = lengte ? lengte + 1 + woord.length : woord.length;
+    if (nieuw > perRegel && lengte) {
+      aantal++;
+      lengte = woord.length;
+    } else lengte = nieuw;
+  }
+  return aantal;
+}
+
+// Kies de grootste kop (en tekstregel) waarbij de foto genoeg ruimte houdt
+function maatvoering(o: { label: string; titel: string; accent: string; tekst: string }) {
+  for (const [kop, tekst] of [
+    [112, 36],
+    [100, 36],
+    [88, 34],
+    [76, 32],
+    [66, 30],
+  ] as const) {
+    const hoogte =
+      80 +
+      (o.label ? 24 * 1.5 + 22 + 2 + 56 : 0) +
+      (regels(o.titel, kop, 0.47) + regels(o.accent, kop, 0.44)) * kop * 1.04 +
+      (o.tekst ? 30 + regels(o.tekst, tekst, 0.46, 860) * tekst * 1.38 : 0);
+    if (HOOGTE - hoogte >= MIN_FOTOVLAK || kop === 66) return { kop, tekst };
+  }
+  return { kop: 66, tekst: 30 };
+}
+
+// ---------- Opmaak ----------
+
+function beeld(o: { label: string; titel: string; accent: string; tekst: string; bijschrift: string; foto: string }) {
+  const maat = maatvoering(o);
+  const kopStijl: Stijl = {
+    fontFamily: 'Newsreader',
+    fontWeight: 400,
+    fontSize: maat.kop,
+    lineHeight: 1.04,
+    letterSpacing: '-0.022em',
+  };
+
+  return h(
+    'div',
+    {
+      style: {
+        width: BREEDTE,
+        height: HOOGTE,
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '80px 84px 0',
+        backgroundColor: KLEUR.papier,
+        color: KLEUR.inkt,
+        fontFamily: 'Newsreader',
+      },
+    },
+    // Label met haarlijn
+    o.label
+      ? h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              paddingBottom: 22,
+              borderBottom: `2px solid ${KLEUR.inkt}`,
+              fontFamily: 'IBM Plex Mono',
+              fontWeight: 500,
+              fontSize: 24,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: KLEUR.olijf,
+            },
+          },
+          o.label,
+        )
+      : null,
+    // Kop
+    h(
+      'div',
+      { style: { display: 'flex', flexDirection: 'column', marginTop: o.label ? 56 : 0 } },
+      h('div', { style: { ...kopStijl, color: KLEUR.inkt } }, o.titel),
+      o.accent ? h('div', { style: { ...kopStijl, fontStyle: 'italic', color: KLEUR.rood } }, o.accent) : null,
+    ),
+    // Korte tekstregel
+    o.tekst
+      ? h(
+          'div',
+          { style: { marginTop: 30, maxWidth: 860, fontSize: maat.tekst, lineHeight: 1.38, color: KLEUR.inktZacht } },
+          o.tekst,
+        )
+      : null,
+    // Foto als afdruk: vult de resterende ruimte
+    h(
+      'div',
+      {
+        style: {
+          display: 'flex',
+          flexGrow: 1,
+          flexShrink: 1,
+          minHeight: 0,
+          justifyContent: 'center',
+          padding: '56px 0 84px',
+        },
+      },
+      h(
+        'div',
+        {
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            width: 640,
+            height: '100%',
+            padding: '20px 20px 0',
+            backgroundColor: KLEUR.afdruk,
+            transform: 'rotate(-2.5deg)',
+            boxShadow: '0 2px 4px rgba(30,28,25,0.14), 0 26px 44px -22px rgba(30,28,25,0.45)',
+          },
+        },
+        h(
+          'div',
+          { style: { display: 'flex', flexGrow: 1, minHeight: 0, backgroundColor: '#EBE5D9' } },
+          h('img', { src: o.foto, style: { width: '100%', height: '100%', objectFit: 'cover' } }),
+        ),
+        h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              gap: 14,
+              padding: '18px 2px 24px',
+              fontFamily: 'IBM Plex Mono',
+              fontSize: 21,
+              lineHeight: 1.35,
+              color: KLEUR.potlood,
+            },
+          },
+          h('span', { style: { flexShrink: 0, fontWeight: 500, color: KLEUR.inkt } }, 'Fig. 1'),
+          h('span', { style: { flexGrow: 1, flexShrink: 1, minWidth: 0 } }, o.bijschrift),
+        ),
+      ),
+    ),
+  );
+}
+
+// ---------- Handler ----------
+
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const params = new URL(request.url).searchParams;
+    const invoer = {
+      label: veld(params, 'label', false),
+      titel: veld(params, 'titel', true),
+      accent: veld(params, 'accent', false),
+      tekst: veld(params, 'tekst', false),
+      bijschrift: veld(params, 'bijschrift', true),
+    };
+    const fotoParam = (params.get('foto') ?? '').trim();
+    if (!fotoParam) throw new Fout(400, 'Parameter "foto" ontbreekt.');
+    const foto = await naarDataUri(await haalFoto(controleerFotoUrl(fotoParam)));
+
+    const afbeelding = new ImageResponse(beeld({ ...invoer, foto }) as never, {
+      width: BREEDTE,
+      height: HOOGTE,
+      fonts: fonts as never,
+      headers: {
+        'cache-control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
+        'content-disposition': 'inline; filename="verborgen-wijnroutes-post.png"',
+        'x-robots-tag': 'noindex',
+      } as never,
+    });
+    // Eerst volledig renderen, zodat een fout een nette 500 geeft in plaats van een kapotte PNG
+    const png = await afbeelding.arrayBuffer();
+    return new Response(png, { status: 200, headers: afbeelding.headers });
+  } catch (fout) {
+    const status = fout instanceof Fout ? fout.status : 500;
+    const bericht = fout instanceof Fout ? fout.message : 'Er ging iets mis bij het maken van het beeld.';
+    if (!(fout instanceof Fout)) console.error(fout);
+    return new Response(`${bericht}\n`, {
+      status,
+      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
+    });
+  }
+}

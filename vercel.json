@@ -12,5 +12,10 @@
       "destination": "/:pad",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/post-beeld.ts": {
+      "includeFiles": "node_modules/@fontsource/{newsreader,ibm-plex-mono}/files/*.woff"
+    }
+  }
 }
