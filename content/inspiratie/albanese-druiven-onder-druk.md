@@ -8,7 +8,6 @@ seoOmschrijving: "Albanië's eigen druiven lijden onder hitte en droogte. Wat be
 datum: 2026-12-03
 categorie: Druiven
 route: tirana
-concept: true # live zetten na check Kantina Shehi
 hoofdfoto: ../../src/assets/fotografie/wijntanks.jpg
 hoofdfotoAlt: "Een rij roestvrijstalen wijntanks onder een betonnen dak, met achterin twee mensen"
 hoofdfotoBijschrift: "Achter de schermen bij een wijnmaker."
