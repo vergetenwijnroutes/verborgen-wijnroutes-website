@@ -94,7 +94,7 @@ seizoenen:
     tekst: "Stil en soms fris. Tijd voor stevige rode wijn, lang tafelen en een raki."
 ---
 
-Albanië staat bij weinig mensen op de wijnkaart. Bij mij eerst ook niet. Toch wordt hier al heel lang wijn gemaakt, vaak door families die al generaties met dezelfde druiven werken. In de wijnbars van Tirana drink je flessen die je in Nederland bijna nergens vindt.
+Albanië staat bij weinig mensen op de wijnkaart. Bij mij eerst ook niet. Toch wordt hier al heel lang wijn gemaakt, vaak door families die al generaties met dezelfde druiven werken. In de wijnbars van Tirana drink je flessen die je in Nederland niet ziet.
 
 Alles ligt dicht bij elkaar. 's Ochtends proef je bij een wijnmaker in de heuvels, 's middags lunch je in een dorp en 's avonds zit je weer in Blloku op een terras.
 
