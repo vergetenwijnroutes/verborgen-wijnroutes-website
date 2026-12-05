@@ -4,12 +4,12 @@ land: Kroatië
 status: binnenkort
 deelbeeld: ../../src/assets/deelbeelden/split.png
 volgorde: 3
-regel: Een levendige kuststad met wijnboerderijen in het achterland, Dalmatische druiven en eilanden voor de deur.
+regel: Een kuststad met familieboerderijen in de bergen erachter. Hier begon het voor mij.
 
 seoTitel: "Wijnreis Kroatië samenstellen rond Split | Verborgen Wijnroutes"
 seoOmschrijving: "Laat een persoonlijke wijnreis naar Kroatië samenstellen. Dalmatische druiven als Plavac Mali, authentieke boerderijen en de keuken rond Split. Binnenkort."
 h1: "Wijnreis Kroatië: Split en de wijn van Dalmatië"
-lead: "Split was een vriendenvakantie: zon, zee en een leuk nachtleven. Maar het was ook de plek waar het voor mij allemaal begon, bij een wijnproeverij op een boerderij in de omgeving van de stad."
+lead: "Naar Split ging ik voor een vriendenvakantie. Bij een wijnproeverij op een boerderij in de bergen begon het daar voor mij."
 
 feiten:
   - label: Gebied
@@ -39,9 +39,9 @@ druiven:
 momenten:
   - naam: Marin's Family Farm
     soort: Familieboerderij in de omgeving van Split
-    tekst: "Een familieboerderij met eigen vleeswaren, kazen, vijgen en natuurlijk wijn. Marin leidt de proeverij zelf, en alles op tafel komt van eigen land. Hier is alles nog authentiek, en hier begon het voor mij."
+    tekst: "Een familieboerderij in de bergen, met een prachtig uitzicht. Alles wat je proeft komt van eigen grond: de wijn, de vleeswaren, de kaas en de vijgen. Farm to table noemen ze dat, en zo had ik het nog nooit gezien."
 ---
 
-Iedereen kent Split van de oude stad, de boulevard en de eilanden ervoor. Maar in de omgeving liggen boerderijen waar ze nog alles zelf maken: vleeswaren, kaas, vijgen en natuurlijk wijn.
+Split ken je misschien van de oude stad en de boulevard. In de bergen erachter liggen boerderijen waar ze nog alles zelf maken, van vleeswaren en kaas tot wijn.
 
-Daar begon voor mij Verborgen Wijnroutes. Deze route werk ik nu uit. Heb je interesse? Laat het me weten, dan hoor je het als eerste.
+Deze route werk ik nu uit. Heb je interesse? Laat het me weten, dan hoor je het als eerste.

@@ -170,7 +170,7 @@ const jsonLd = [
               {d.druiven.internationaal.length > 0 ? (
                 <>Inheemse druiven, <em>en meer.</em></>
               ) : (
-                <>Eigen druiven, <em>eigen verhalen.</em></>
+                <>De druiven van <em>{d.naam}.</em></>
               )}
             </h2>
             <p class="tekst reveal">{d.druiven.intro}</p>
@@ -216,7 +216,7 @@ const jsonLd = [
             <div class="rubriek reveal"><p class="label">De route in vogelvlucht</p></div>
             <h2 id="gebied-kop" class="kop kop--l reveal">
               {actief ? (
-                <>Geen vaste route. <em>Wel een vaste basis.</em></>
+                <>{d.naam} als <em>uitvalsbasis.</em></>
               ) : (
                 <>{d.naam} <em>in vogelvlucht.</em></>
               )}
@@ -373,7 +373,7 @@ const jsonLd = [
     <div class="wrap">
       <div class="rubriek reveal"><p class="label">Van deze route naar jouw reis</p></div>
       <h2 id="voorbeeld-kop" class="kop kop--l r-sectiekop reveal">
-        Je krijgt geen brochure, <em>maar een eigen reisconcept.</em>
+        Na je aanvraag krijg je <em>een eigen reispagina.</em>
       </h2>
       <VoorbeeldReisconcept fig={volgendeFig()} />
     </div>

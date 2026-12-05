@@ -3,12 +3,12 @@ naam: Tirana
 land: Albanië
 status: actief
 volgorde: 1
-regel: Familiewijnhuizen in de heuvels rond de hoofdstad, inheemse druiven en de beste restaurants van de stad.
+regel: "Familiewijnhuizen in de heuvels rond de hoofdstad, en 's avonds eten en drinken in Blloku."
 
 seoTitel: "Wijnreis Albanië samenstellen rond Tirana | Verborgen Wijnroutes"
 seoOmschrijving: "Laat een persoonlijke wijnreis naar Albanië samenstellen. Wijnhuizen, wijnbars en de lokale keuken in en rond Tirana. Plekken die je niet zomaar tegenkomt."
 h1: "Wijnreis Albanië: Tirana en de wijnheuvels eromheen"
-lead: "Rond Tirana maken families al generaties wijn, waaronder van inheemse druiven die je buiten Albanië bijna nergens proeft. Ik ken de plekken, de mensen en de verhalen erachter. Daar maak ik een reis van die past bij jullie."
+lead: "Rond Tirana maken families al generaties wijn, onder meer van inheemse druiven als Shesh i Zi en Kallmet. Buiten Albanië kom je die bijna nergens tegen. Ik heb er veel geproefd en gegeten, en maak er een reis van die bij jullie past."
 
 hoofdfoto: ../../src/assets/fotografie/proeflokaal-corten.jpg
 hoofdfotoAlt: "Een ronde bank van roestig cortenstaal in een proeflokaal, met daarachter een wand vol wijnflessen en een rode deur"
@@ -24,10 +24,10 @@ feiten:
   - label: Wijn
     waarde: Inheemse én internationale druiven
 
-gebied: "Er is geen vaste route. Je verblijft in of net buiten Tirana, en alles wat ik voor jullie kies ligt binnen ongeveer een uur rijden: wijnhuizen in de heuvels, kleine dorpen, en terug in de stad een wijnbar voor de avond. Welke plekken het worden, hangt af van wat jullie zoeken."
+gebied: "Er is geen vaste route. Je verblijft in of net buiten Tirana, en alles wat ik voor jullie kies ligt binnen ongeveer een uur rijden. Overdag ga je de heuvels in naar een wijnhuis, 's avonds drink je een glas in een wijnbar in de stad. Welke plekken het worden, hangt af van wat jullie zoeken."
 
 druiven:
-  intro: "De wijnhuizen in en rond Tirana werken met een breed assortiment aan inheemse Albanese en internationale druiven. Een aantal maakt ook blends van verschillende rassen."
+  intro: "De wijnhuizen rond Tirana werken met Albanese en internationale druiven, en een aantal maakt blends van allebei."
   inheems:
     - naam: Shesh i Bardhë
       kleur: wit
@@ -44,7 +44,7 @@ druiven:
 momenten:
   - naam: Tufa Winery
     soort: Wijnhuis, net buiten Tirana
-    tekst: "Vanaf de weg zou je het niet zeggen. Binnen sta je ineens in een proeflokaal van cortenstaal en hout, met flessen tot aan het plafond. Een plek die meteen laat zien hoe eigenzinnig Albanese wijn kan zijn."
+    tekst: "Vanaf de weg zou je het niet zeggen. Binnen sta je ineens in een proeflokaal van cortenstaal en hout, met flessen tot aan het plafond."
     foto: ../../src/assets/fotografie/tufa-flessenwand.jpg
     fotoAlt: "Houten wandkasten vol wijnflessen met kleurrijke etiketten in het proeflokaal van Tufa Winery"
   - naam: Wijnbar Vena
@@ -60,13 +60,13 @@ plekken:
   - soort: Een kookles
     tekst: "Bij iemand thuis in Tirana. Je kookt mee en eet daarna samen, met een glas huiswijn erbij."
   - soort: Een restaurant
-    tekst: "Waar de Albanese keuken opnieuw wordt uitgevonden, met producten van boeren uit de omgeving."
+    tekst: "Met de Albanese keuken als basis, maar op een eigen manier. De producten komen van boeren uit de omgeving."
   - soort: Een agriturismo
     tekst: "Net buiten de stad, waar je 's ochtends wakker wordt tussen de olijfbomen."
 
 tafel:
   tekst: |
-    Albanees eten draait om goede, lokale producten. Groenten uit de tuin, lam, kaas en verse vis van de kust. In Tirana vind je zowel de traditionele keuken als restaurants die er hun eigen draai aan geven.
+    Albanees eten draait om goede, lokale producten: groenten uit de tuin, lam, kaas en verse vis van de kust. Mijn favoriet is qofte, kleine gegrilde gehaktballetjes. In Tirana vind je zowel de traditionele keuken als restaurants die er hun eigen draai aan geven.
 
     En natuurlijk wordt er aan tafel gedronken. Een glas lokale wijn bij het eten, of een raki als afsluiter. Je moet ervan houden…
   fotos:
@@ -78,7 +78,7 @@ tafel:
       alt: "Een bord paccheri met ragù en geschaafde kaas, met daarnaast een glas rode wijn op een donkere tafel"
       bijschrift: "Avondeten in de stad, met lokale rode wijn."
 
-seizoenenIntro: "Eigenlijk kan het het hele jaar door. Elk seizoen heeft zijn eigen charme."
+seizoenenIntro: "Je kunt het hele jaar door gaan. Dit kun je per seizoen verwachten."
 seizoenen:
   - naam: Lente
     maanden: maart – mei
@@ -94,8 +94,8 @@ seizoenen:
     tekst: "Stil en soms fris. Tijd voor stevige rode wijn, lang tafelen en een raki."
 ---
 
-Albanië staat bij weinig mensen op de wijnkaart. Toch wordt hier al heel lang wijn gemaakt, en rond Tirana zie je dat terug: familiewijnhuizen die al generaties met dezelfde druiven werken, nieuwe makers met eigenzinnige ideeën, en wijnbars waar je flessen proeft die je in Nederland bijna nergens vindt.
+Albanië staat bij weinig mensen op de wijnkaart. Bij mij eerst ook niet. Toch wordt hier al heel lang wijn gemaakt, vaak door families die al generaties met dezelfde druiven werken. In de wijnbars van Tirana drink je flessen die je in Nederland bijna nergens vindt.
 
-Het mooie is dat alles dichtbij ligt. 's Ochtends proeven bij een wijnmaker in de heuvels, 's middags lunchen in een dorp, 's avonds terug in Blloku voor een glas op een terras.
+Alles ligt dicht bij elkaar. 's Ochtends proef je bij een wijnmaker in de heuvels, 's middags lunch je in een dorp en 's avonds zit je weer in Blloku op een terras.
 
-Ik kies de plekken bij wat jullie zoeken: meer wijn, meer keuken, meer rust of juist meer stad.
+Welke plekken ik kies, hangt af van wat jullie zoeken. De een wil vooral wijn, de ander vooral goed eten of juist rust.
