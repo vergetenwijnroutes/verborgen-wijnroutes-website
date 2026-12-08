@@ -15,6 +15,15 @@
   ],
   "headers": [
     {
+      "source": "/fotobank/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
+        }
+      ]
+    },
+    {
       "source": "/api/(.*)",
       "headers": [
         {
