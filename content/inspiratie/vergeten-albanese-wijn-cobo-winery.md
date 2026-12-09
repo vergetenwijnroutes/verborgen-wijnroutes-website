@@ -8,10 +8,9 @@ seoOmschrijving: "Ontdek hoe Çobo Winery in Berat met zeldzame druiven zoals Vl
 datum: 2026-12-09
 categorie: Wijnhuizen
 route: tirana
-concept: true # live zetten na eigen noot en foto
-hoofdfoto: ../../src/assets/fotografie/albanese-tafel-arberi.jpg
-hoofdfotoAlt: "Een gedekte tafel met Albanese gerechten, witte wijn en een kurk met de naam Arbëri"
-hoofdfotoBijschrift: "Albanese wijn bij Albanees eten."
+hoofdfoto: ../../src/assets/fotografie/cobo-amfoor-kelder.jpg
+hoofdfotoAlt: "Een oude stenen amfoor op een mozaïekvloer, voor rijen eikenhouten vaten en wijnrekken onder bakstenen bogen"
+hoofdfotoBijschrift: "Amfoor tussen de vaten in de kelder van Çobo Winery, Berat."
 ---
 
 Ze kiezen misschien niet altijd voor “makkelijk verkopende” druiven, maar wel voor het behoud van cultuur. Voor mij altijd een streepje voor. Uiteraard fijn als de wijn ook lekker is.
