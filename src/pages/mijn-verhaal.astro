@@ -19,20 +19,20 @@ const routes = (await getCollection('wijnroutes', ({ data }) => data.status !== 
 
 const principes = [
   {
-    kop: 'Geen overvolle programma’s',
-    tekst: 'Geen standaardtours en geen dagen waarin je van de ene proeverij naar de volgende rent. Liever minder, en dan goed.',
+    kop: 'Eind van de ochtend',
+    tekst: 'Rustig op pad naar een wijngaard. Daar proeven en meer leren over het wijnhuis en de lokale druiven.',
   },
   {
-    kop: 'Authentieke tijd',
-    tekst: 'Tijd bij de mensen die de wijn maken, op plekken waar ze het nog op hun eigen manier doen.',
+    kop: 'Middag',
+    tekst: 'Terug naar het centrum om te lunchen, en daarna een stuk door de stad lopen.',
   },
   {
-    kop: 'Leren en proeven',
-    tekst: 'Je gaat naar huis met nieuwe smaken, en met het verhaal erachter: de druif, de streek, de familie.',
+    kop: 'Avond',
+    tekst: 'Uitgebreid dineren, met een lokale wijn erbij.',
   },
   {
-    kop: 'Lekker eten',
-    tekst: 'Goede wijn hoort bij goed eten. Lokaal, eerlijk, en het liefst waar de lokale mensen zelf ook eten.',
+    kop: 'Afsluiter',
+    tekst: 'Een bakje koffie. Dan is de dag voor mij compleet.',
   },
 ];
 
@@ -66,11 +66,11 @@ const jsonLd = [
         </nav>
         <p class="label label--rood reveal">Mijn verhaal</p>
         <h1 id="verhaal-kop" class="kop v-kop reveal">
-          Ik ben Stijn. <em>Die vriend die er al geweest is.</em>
+          Ik ben Stijn, <em>de vriend die er al eens geweest is.</em>
         </h1>
         <p class="lead reveal">
-          Ik heb een achtergrond in commerciële economie en marketing, maar mijn liefde ligt bij wijn. En bij de
-          plekken waar die vandaan komt: de wijnhuizen, de mensen en de keuken eromheen.
+          Mijn achtergrond is commerciële economie en marketing, maar mijn liefde ligt bij wijn. Het liefst proef ik
+          hem op de plek waar hij gemaakt wordt.
         </p>
       </div>
 
@@ -103,13 +103,16 @@ const jsonLd = [
       </div>
       <div class="tekst reveal">
         <p>
-          Het begon met een vriendenvakantie naar Split. Zon, zee en een leuk nachtleven. Maar wat me het meest is
-          bijgebleven, was een wijnproeverij bij Marin’s Family Farm. Marin leidt de proeverij zelf, met eigen
-          vleeswaren, kazen, vijgen en natuurlijk wijn. Alles van eigen land.
+          Het begon met een vriendenvakantie naar Split. We kwamen voor de zon en de zee, maar wat me het meest is
+          bijgebleven, is een wijnproeverij bij Marin’s Family Farm. Die ligt ergens in de bergen, met een prachtig
+          uitzicht.
         </p>
         <p>
-          Daar zag ik hoe een reis kan voelen als je op de juiste plek terechtkomt: niet als toerist, maar als gast.
-          Dat gevoel wilde ik vaker. En ik wilde het delen.
+          Alles wat we daar proefden kwam van hun eigen grond: wijn van lokale druiven, vleeswaren, kaas, groente en
+          fruit. Onze gids nam ons ondertussen mee in het verhaal van de familie.
+        </p>
+        <p>
+          Farm to table noemen ze dat. Ik vond het prachtig, en sindsdien zoek ik naar meer van zulke plekken.
         </p>
         <p class="notitie v-notitie" aria-hidden="true">Hier begon het voor mij.</p>
       </div>
@@ -124,13 +127,14 @@ const jsonLd = [
         <h2 id="kennis-kop" class="kop kop--l reveal">Liefde voor wijn, <em>en blijven leren.</em></h2>
         <div class="tekst reveal">
           <p>
-            Ik heb mijn WSET Level 1 gehaald, de internationale wijnopleiding, en ik ben van plan me daar verder in
-            te verdiepen. Niet om een afstandelijke wijnexpert te worden, maar om je beter te kunnen vertellen wat
-            je proeft, en waarom.
+            Ik heb mijn WSET Level 1 gehaald, de internationale wijnopleiding. Ik kan nu in de basis proeven welke
+            aroma's er in een wijn zitten, hoe hij gerijpt is en soms ook of hij uit een koel of warm klimaat komt.
+            Ik ben van plan om mij hier nog verder in te verdiepen.
           </p>
           <p>
-            In Albanië vond ik veel van wat ik zocht. Ik deins er niet voor terug om naar de minder bekende plekken
-            te gaan. Juist daar vind je de wijnmakers die je nergens anders tegenkomt.
+            De eerste keer dat ik in Albanië kwam, was het nog net zomer. Eerlijk gezegd had ik er geen heel goed
+            beeld van. Dat veranderde snel. De mensen zijn ontzettend aardig en het eten en drinken is goed. Alles
+            gaat er een tempo rustiger, en als je Amsterdamse prijzen gewend bent, is het ook nog goed betaalbaar.
           </p>
         </div>
         <a class="doorlink reveal v-linkedin" href={site.linkedin} target="_blank" rel="me noopener">
@@ -164,7 +168,8 @@ const jsonLd = [
         Een leuke reis, <em>en uiteraard iets met wijn.</em>
       </h2>
       <p class="tekst v-intro reveal">
-        Een wijnreis moet vooral een fijne reis zijn: vol ontspanning en plezier. Dit vind ik daarbij belangrijk.
+        Een wijnreis moet vooral een fijne reis zijn. Ik houd van relaxen, tot op zekere hoogte. Zo ziet een goede
+        dag op reis er voor mij uit:
       </p>
       <ol class="principes" role="list">
         {
@@ -418,16 +423,17 @@ const jsonLd = [
     .v-opening-grid {
       grid-template-columns: repeat(12, 1fr);
       column-gap: var(--gutter);
-      align-items: center;
+      align-items: start;
     }
 
     .v-opening-tekst {
       grid-column: 1 / span 6;
       gap: 1.5rem;
+      padding-top: 1rem;
     }
 
     .v-foto {
-      grid-column: 8 / span 5;
+      grid-column: 9 / span 4;
       margin-inline: 0 calc(var(--gutter) * -1);
     }
 

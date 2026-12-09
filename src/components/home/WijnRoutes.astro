@@ -17,11 +17,16 @@ const routes = (await getCollection('wijnroutes', ({ data }) => data.status !== 
 
     <div class="routes-grid">
       <div class="routes-intro">
-        <h2 id="routes-kop" class="kop kop--l reveal">Niet veel routes. <em>Wel de leukste.</em></h2>
-        <p class="tekst reveal">
-          Alles wat in een route staat, heb ik zelf ervaren. Er komt pas een nieuwe bij als ik er echt iets over
-          te vertellen heb.
-        </p>
+        <h2 id="routes-kop" class="kop kop--l reveal">Waarom juist <em>deze plekken</em></h2>
+        <div class="tekst reveal">
+          <p>Een plek wordt pas een route als hij aan drie eisen voldoet:</p>
+          <ul class="pijlers" role="list">
+            <li>een wijncultuur die nog leeft</li>
+            <li>eten dat bij die wijn hoort</li>
+            <li>een plek waar je ook gewoon graag op vakantie gaat</li>
+          </ul>
+          <p>Ik ben in elk van deze wijnregio's geweest en heb er veel geproefd en gegeten.</p>
+        </div>
       </div>
 
       <ol class="inhoud" role="list">
@@ -83,6 +88,30 @@ const routes = (await getCollection('wijnroutes', ({ data }) => data.status !== 
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+  }
+
+  .pijlers {
+    list-style: none;
+    padding: 0;
+    margin: 0.75em 0 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+  }
+
+  .pijlers li {
+    position: relative;
+    padding-left: 1.4em;
+  }
+
+  .pijlers li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.8em;
+    height: 1px;
+    background: var(--rood);
   }
 
   .inhoud {

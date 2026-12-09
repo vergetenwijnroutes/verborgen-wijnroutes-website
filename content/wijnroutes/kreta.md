@@ -4,7 +4,7 @@ land: Griekenland
 status: binnenkort
 deelbeeld: ../../src/assets/deelbeelden/kreta.png
 volgorde: 2
-regel: Eigen druiven, kleine wijnhuizen en een van de oudste wijnculturen van Europa, voorbij het vakantiebeeld.
+regel: Een van de oudste wijnculturen van Europa, met druiven als Liatiko en Vidiano die je buiten het eiland zelden ziet.
 
 seoTitel: "Wijnreis Griekenland samenstellen op Kreta | Verborgen Wijnroutes"
 seoOmschrijving: "Laat een persoonlijke wijnreis naar Kreta samenstellen. Lokale druiven als Liatiko, kleine wijnhuizen en de Kretenzische keuken. Binnenkort te ontdekken."
@@ -40,9 +40,9 @@ druiven:
 momenten:
   - naam: Metaxakis Winery
     soort: Wijnhuis op Kreta
-    tekst: "Toen ik er was, was het wijnhuis net verbouwd en maakte het zich klaar voor export en wijntoerisme. Ik proefde er onder andere Liatiko en Merlot. Je merkt dat hier iets in beweging is, en nu kun je er nog vroeg bij zijn."
+    tekst: "Toen ik er was, was het wijnhuis net verbouwd en maakte het zich klaar voor export en wijntoerisme. Ik proefde er onder andere Liatiko en Merlot. Je merkt dat er hier iets in beweging is."
 ---
 
-Veel mensen hebben een bepaald beeld van Griekenland als vakantieland. Maar achter dat beeld zit een levendige wijncultuur, met eigen druivenrassen, kleine wijnhuizen en veel lokale wijnen die je buiten Griekenland nauwelijks tegenkomt.
+Griekenland kennen de meeste mensen van stranden en vakanties. Dat Kreta ook een serieuze wijncultuur heeft, weten veel minder mensen. Bij Metaxakis zag ik hoe wijnhuizen zich er nu openstellen voor bezoekers.
 
-Op Kreta zie je dat misschien wel het best. Ik werk deze route op dit moment uit. Heb je interesse? Laat het me weten, dan hoor je het als eerste.
+Ik werk deze route op dit moment uit. Heb je interesse? Laat het me weten, dan hoor je het als eerste.
