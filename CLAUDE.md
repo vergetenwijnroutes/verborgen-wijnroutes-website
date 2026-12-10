@@ -103,6 +103,8 @@ Projectcontext voor Claude Code. Dit bestand legt de afspraken vast die met Stij
 
 - Fotobank voor Instagram (dec. 2026): `public/fotobank/*.jpg` (max. 1350 px, zonder EXIF/GPS). Alleen bedoeld als bron voor de n8n-socialflow (tabel *Verborgen Wijnroutes | Fotobank*) en `/api/post-beeld`; nergens op de site gelinkt, niet in de sitemap. Noindex via `X-Robots-Tag: noindex, noimageindex` voor `/fotobank/(.*)` in `vercel.json`; niet blokkeren in robots.txt. Champagnekast en mortadella mogen hier wel in (keuze Stijn); op de site zelf blijven ze ongebruikt.
 
+- Meta-domeinverificatie (dec. 2026): `<meta name="facebook-domain-verification" …>` in de `<head>` van `BaseLayout.astro`, voor het bedrijfsportfolio van Verborgen Wijnroutes (advertenties). Laten staan; zonder deze tag kan Meta de verificatie intrekken.
+
 ## Nog open
 
 
