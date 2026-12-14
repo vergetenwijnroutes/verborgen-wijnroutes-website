@@ -8,13 +8,12 @@ seoOmschrijving: "Ontdek inheemse druivenrassen zoals Plavac Mali en Babić rond
 datum: 2026-12-14
 categorie: Druiven
 route: split
-concept: true # live zetten na akkoord Stijn
 hoofdfoto: ../../src/assets/fotografie/split-dalmatische-kust.jpg
 hoofdfotoAlt: "Uitzicht vanaf een beboste heuvel over de rode daken en de haven van Split, met daarachter de zee, de kust en kale bergen"
 hoofdfotoBijschrift: "Uitzicht over Split en de Dalmatische kust."
 ---
 
-Kroatië en specifiek Dalmatië zijn erg onbekende gebieden voor Nederlanders, maar superleuk om eens te ontdekken. En eerlijk gezegd misschien wel ideaal voor een wijnvakantie: zon, zee, lekker eten, inheemse druiven en goede wijnen.
+Kroatië en specifiek Dalmatië zijn als wijngebied erg onbekend voor Nederlanders, maar superleuk om eens te ontdekken. En eerlijk gezegd misschien wel ideaal voor een wijnvakantie: zon, zee, lekker eten, inheemse druiven en goede wijnen.
 
 Wie denkt aan een [wijnreis naar Kroatië](/inspiratie/wijnreis-buiten-de-bekende-plekken), denkt misschien niet direct aan de omgeving van Split. De stad staat vooral bekend om het Romeinse paleis van Diocletianus en de levendige haven. Toch ligt hier een van de meest fascinerende wijngebieden van Zuid-Europa. Midden-Dalmatië bezit een wijngeschiedenis die duizenden jaren teruggaat. Griekse kolonisten brachten hier al wijnstokken aan land, lang voordat de Romeinen de handel overnamen.
 
