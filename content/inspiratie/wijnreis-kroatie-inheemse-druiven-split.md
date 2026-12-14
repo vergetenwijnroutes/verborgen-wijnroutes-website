@@ -13,9 +13,9 @@ hoofdfotoAlt: "Uitzicht vanaf een beboste heuvel over de rode daken en de haven 
 hoofdfotoBijschrift: "Uitzicht over Split en de Dalmatische kust."
 ---
 
-Kroatië en specifiek Dalmatië zijn als wijngebied erg onbekend voor Nederlanders, maar superleuk om eens te ontdekken. En eerlijk gezegd misschien wel ideaal voor een wijnvakantie: zon, zee, lekker eten, inheemse druiven en goede wijnen.
+Kroatië en specifiek Dalmatië zijn als wijngebied erg onbekend voor Nederlanders, maar superleuk om eens te ontdekken. En eerlijk gezegd misschien wel ideaal voor een [wijnvakantie](/inspiratie/wijnreis-buiten-de-bekende-plekken): zon, zee, lekker eten, inheemse druiven en goede wijnen.
 
-Wie denkt aan een [wijnreis naar Kroatië](/inspiratie/wijnreis-buiten-de-bekende-plekken), denkt misschien niet direct aan de omgeving van Split. De stad staat vooral bekend om het Romeinse paleis van Diocletianus en de levendige haven. Toch ligt hier een van de meest fascinerende wijngebieden van Zuid-Europa. Midden-Dalmatië bezit een wijngeschiedenis die duizenden jaren teruggaat. Griekse kolonisten brachten hier al wijnstokken aan land, lang voordat de Romeinen de handel overnamen.
+Wie denkt aan een [wijnreis naar Kroatië](/wijnroutes/split), denkt misschien niet direct aan de omgeving van Split. De stad staat vooral bekend om het Romeinse paleis van Diocletianus en de levendige haven. Toch ligt hier een van de meest fascinerende wijngebieden van Zuid-Europa. Midden-Dalmatië bezit een wijngeschiedenis die duizenden jaren teruggaat. Griekse kolonisten brachten hier al wijnstokken aan land, lang voordat de Romeinen de handel overnamen.
 
 Wat deze streek rond Split zo boeiend maakt, zijn de inheemse druivenrassen die je nergens anders op deze manier tegenkomt. Geen gestandaardiseerde internationale rassen, maar druiven die generaties lang zijn geselecteerd op overleving in een droog, zonovergoten kalklandschap.
 
