@@ -4,10 +4,12 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import wegwijzer from '../../assets/fotografie/wegwijzer-vena.jpg';
 import Aanvraag from '../../components/Aanvraag.astro';
+import AanvraagKnop from '../../components/AanvraagKnop.astro';
+import MobieleAanvraag from '../../components/MobieleAanvraag.astro';
 import TiranaKaart from '../../components/kaarten/TiranaKaart.astro';
 import KretaKaart from '../../components/kaarten/KretaKaart.astro';
 import SplitKaart from '../../components/kaarten/SplitKaart.astro';
-import { site } from '../../config/site';
+import { aanvraagLink, site } from '../../config/site';
 import deelbeeld from '../../assets/deelbeelden/wijnroutes.png';
 
 // Alle routes uit content/wijnroutes/, behalve gearchiveerde.
@@ -72,6 +74,11 @@ const jsonLd = [
           route bij als ik er echt iets over te vertellen heb.
         </p>
         <p class="notitie o-notitie reveal" aria-hidden="true">Kies een route, de rest regelen we samen.</p>
+
+        <div class="o-acties reveal">
+          <AanvraagKnop class="o-knop" />
+          <p class="knop-zeker">Vrijblijvend · binnen 2 werkdagen hoor je van mij</p>
+        </div>
       </div>
 
       <figure class="o-foto reveal">
@@ -128,9 +135,18 @@ const jsonLd = [
                   </ul>
                 )}
 
-                <a class="doorlink spread-link reveal" href={`/wijnroutes/${r.id}`}>
-                  {isActief ? `Ontdek ${d.naam}` : `Bekijk ${d.naam}`} <span class="pijl" aria-hidden="true">→</span>
-                </a>
+                <div class="spread-acties reveal">
+                  {isActief && <AanvraagKnop route={r.id} />}
+                  <a class="doorlink" href={`/wijnroutes/${r.id}`}>
+                    {isActief ? `Ontdek ${d.naam}` : `Bekijk ${d.naam}`} <span class="pijl" aria-hidden="true">→</span>
+                  </a>
+                  {!isActief && (
+                    <a class="doorlink doorlink--rood" href={aanvraagLink(r.id)} target="_blank" rel="noopener">
+                      Laat me weten dat je interesse hebt <span class="pijl" aria-hidden="true">→</span>
+                      <span class="sr-only">(opent een formulier in een nieuw tabblad, met {d.naam} al ingevuld)</span>
+                    </a>
+                  )}
+                </div>
               </div>
 
               <a class="spread-beeld reveal" href={`/wijnroutes/${r.id}`} tabindex="-1" aria-hidden="true">
@@ -176,6 +192,7 @@ const jsonLd = [
     nadruk="bij jullie past?"
     tekst="Vertel me met wie je reist, wat je graag drinkt en waar je zin in hebt. Dan kijken we samen welke route het wordt, of wat er nu al mogelijk is."
   />
+  <MobieleAanvraag na=".o-opening" />
 </BaseLayout>
 
 <style>
@@ -333,8 +350,32 @@ const jsonLd = [
     color: var(--potlood);
   }
 
-  .spread-link {
+  .spread-acties {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
     margin-top: 1rem;
+  }
+
+  .o-acties {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Mobiel: de knop over de volle breedte */
+  .o-acties :global(.o-knop) {
+    align-self: stretch;
+  }
+
+  @media (min-width: 60rem) {
+    .o-acties :global(.o-knop) {
+      align-self: flex-start;
+    }
   }
 
   .spread-beeld {

@@ -1,11 +1,16 @@
 ---
-import { aanvraagFormulier, site } from '../../config/site';
+import { aanvraagFormulier, site } from '../config/site';
 
-// Vaste aanvraagbalk onderin, alleen op mobiel. Verschijnt zodra de opening uit beeld is
+// Vaste aanvraagbalk onderin, alleen op mobiel. Verschijnt zodra de opening (`na`) uit beeld is
 // en verdwijnt weer bij een andere rode knop, het aanvraagblok en de footer, zodat er nooit twee knoppen tegelijk staan.
+interface Props {
+  /** CSS-selector van de opening van de pagina. */
+  na?: string;
+}
+const { na = '.opening' } = Astro.props;
 ---
 
-<div class="mobiele-aanvraag" data-mobiele-aanvraag hidden>
+<div class="mobiele-aanvraag" data-mobiele-aanvraag data-na={na} hidden>
   <a class="knop mobiele-aanvraag-knop" href={aanvraagFormulier} target="_blank" rel="noopener">
     <span>Vraag jouw wijnreis aan</span>
     <span class="pijl" aria-hidden="true">→</span>
@@ -27,7 +32,7 @@ import { aanvraagFormulier, site } from '../../config/site';
 
 <script>
   const balk = document.querySelector<HTMLElement>('[data-mobiele-aanvraag]');
-  const opening = document.querySelector('.opening');
+  const opening = balk?.dataset.na ? document.querySelector(balk.dataset.na) : null;
   // Waar al een rode knop of het aanvraagblok in beeld is, blijft de balk weg
   const eind = [
     document.querySelector('.aanvraag'),
