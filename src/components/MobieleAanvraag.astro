@@ -1,18 +1,21 @@
 ---
-import { aanvraagFormulier, site } from '../config/site';
+import { aanvraagLink, site } from '../config/site';
 
 // Vaste aanvraagbalk onderin, alleen op mobiel. Verschijnt zodra de opening (`na`) uit beeld is
 // en verdwijnt weer bij een andere rode knop, het aanvraagblok en de footer, zodat er nooit twee knoppen tegelijk staan.
 interface Props {
   /** CSS-selector van de opening van de pagina. */
   na?: string;
+  /** Bestemming vooraf ingevuld in het formulier. */
+  route?: string;
+  tekst?: string;
 }
-const { na = '.opening' } = Astro.props;
+const { na = '.opening', route, tekst = 'Vraag jouw wijnreis aan' } = Astro.props;
 ---
 
 <div class="mobiele-aanvraag" data-mobiele-aanvraag data-na={na} hidden>
-  <a class="knop mobiele-aanvraag-knop" href={aanvraagFormulier} target="_blank" rel="noopener">
-    <span>Vraag jouw wijnreis aan</span>
+  <a class="knop mobiele-aanvraag-knop" href={aanvraagLink(route)} target="_blank" rel="noopener">
+    <span>{tekst}</span>
     <span class="pijl" aria-hidden="true">→</span>
     <span class="sr-only">(opent een formulier in een nieuw tabblad)</span>
   </a>

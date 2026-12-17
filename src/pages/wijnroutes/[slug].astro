@@ -3,6 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Aanvraag from '../../components/Aanvraag.astro';
+import AanvraagKnop from '../../components/AanvraagKnop.astro';
+import MobieleAanvraag from '../../components/MobieleAanvraag.astro';
 import VoorbeeldReisconcept from '../../components/VoorbeeldReisconcept.astro';
 import VeiligOnderweg from '../../components/VeiligOnderweg.astro';
 import TiranaKaart from '../../components/kaarten/TiranaKaart.astro';
@@ -100,11 +102,12 @@ const jsonLd = [
         {d.intro && <p class="r-intro reveal">{d.intro}</p>}
         {d.lead && <p class="lead reveal">{d.lead}</p>}
 
-        <a class="r-knop reveal" href={aanvraagLink(slug)} target="_blank" rel="noopener">
+        <a class="knop r-knop reveal" href={aanvraagLink(slug)} target="_blank" rel="noopener">
           <span>{knopTekst}</span>
           <span class="pijl" aria-hidden="true">→</span>
           <span class="sr-only">(opent een formulier in een nieuw tabblad)</span>
         </a>
+        <p class="knop-zeker r-zeker reveal">Vrijblijvend · binnen 2 werkdagen hoor je van mij</p>
       </div>
 
       {
@@ -301,6 +304,9 @@ const jsonLd = [
               ))}
             </ul>
             <p class="plekken-noot label reveal">Namen en adressen krijg je in je persoonlijke reisconcept.</p>
+            <div class="plekken-knop reveal">
+              <AanvraagKnop route={slug} tekst={knopTekst} />
+            </div>
           </div>
         </div>
       </section>
@@ -375,7 +381,7 @@ const jsonLd = [
       <h2 id="voorbeeld-kop" class="kop kop--l r-sectiekop reveal">
         Na je aanvraag krijg je <em>een eigen reispagina.</em>
       </h2>
-      <VoorbeeldReisconcept fig={volgendeFig()} />
+      <VoorbeeldReisconcept fig={volgendeFig()} knop route={slug} knopTekst={knopTekst} />
     </div>
   </section>
 
@@ -397,6 +403,8 @@ const jsonLd = [
       />
     )
   }
+
+  <MobieleAanvraag na=".r-opening" route={slug} tekst={actief ? undefined : 'Ik heb interesse'} />
 
   {
     artikelen.length > 0 && (
@@ -529,6 +537,14 @@ const jsonLd = [
 
   .r-knop:hover .pijl {
     transform: translateX(0.3em);
+  }
+
+  .r-zeker {
+    margin-top: -0.5rem;
+  }
+
+  .plekken-knop {
+    margin-top: 2rem;
   }
 
   .r-opening-foto {

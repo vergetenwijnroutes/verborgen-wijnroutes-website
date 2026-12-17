@@ -9,10 +9,13 @@ import prijzen from '../assets/reisconcept/reisconcept-prijzen.jpg';
 // Gebruikt op de homepage en op de routepagina's.
 interface Props {
   fig: number;
-  /** Toon de aanvraagknop onder de prijs (homepage). */
+  /** Toon de aanvraagknop onder de prijs. */
   knop?: boolean;
+  /** Bestemming vooraf ingevuld in het formulier. */
+  route?: string;
+  knopTekst?: string;
 }
-const { fig, knop = false } = Astro.props;
+const { fig, knop = false, route: bestemming, knopTekst } = Astro.props;
 
 const voorbeelden = [
   { src: route, alt: 'Routekaart uit een persoonlijk reisconcept: de route door Ohrid en Albanië in zeven dagen, met alle wijnhuizen en adressen op de kaart' },
@@ -31,7 +34,7 @@ const voorbeelden = [
       Een persoonlijk reisconcept kost € 250. Wil je dat ik daarna alles voor je klaarzet en de afspraken maak,
       dan komt daar € 100 bij. De reis zelf betaal je rechtstreeks aan de plekken.
     </p>
-    {knop && <AanvraagKnop class="voorbeeld-knop" />}
+    {knop && <AanvraagKnop class="voorbeeld-knop" route={bestemming} tekst={knopTekst} />}
   </div>
 
   <figure class="voorbeeld-schermen reveal" data-carrousel>
