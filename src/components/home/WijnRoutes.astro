@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import RouteKaart from '../RouteKaart.astro';
+import { aanvraagLink } from '../../config/site';
 
 // Routes komen uit content/wijnroutes/. Gearchiveerde routes staan niet op de homepage.
 const routes = (await getCollection('wijnroutes', ({ data }) => data.status !== 'gearchiveerd'))
@@ -52,6 +53,14 @@ const routes = (await getCollection('wijnroutes', ({ data }) => data.status !== 
                   <path d="M0 6 C 60 1, 110 11, 170 6 S 290 1, 400 6" fill="none" stroke="var(--rood)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
                 </svg>
               </a>
+              {route.status === 'actief' && (
+                <p class="route-aanvraag">
+                  <a class="doorlink doorlink--rood" href={aanvraagLink(route.slug)} target="_blank" rel="noopener">
+                    Vraag {route.naam} aan <span class="pijl" aria-hidden="true">→</span>
+                    <span class="sr-only">(opent een formulier in een nieuw tabblad, met {route.naam} al ingevuld)</span>
+                  </a>
+                </p>
+              )}
             </li>
           ))
         }
@@ -173,6 +182,16 @@ const routes = (await getCollection('wijnroutes', ({ data }) => data.status !== 
     grid-column: 2;
     justify-self: start;
     margin-top: 0.6rem;
+  }
+
+  /* Bij een actieve route: direct aanvragen, onder "Ontdek …" */
+  .route-aanvraag {
+    margin: -0.6rem 0 0;
+    padding: 0 0 1.8rem 3.75rem;
+  }
+
+  .route--actief:has(.route-aanvraag) .route-link {
+    padding-bottom: 1.4rem;
   }
 
   /* Binnenkort: zichtbaar, maar een stap terug */

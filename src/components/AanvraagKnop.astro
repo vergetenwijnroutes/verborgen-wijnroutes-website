@@ -1,0 +1,17 @@
+---
+import { aanvraagLink } from '../config/site';
+
+// De rode aanvraagknop naar het Google Form. Met `route` staat de bestemming al ingevuld.
+interface Props {
+  route?: string;
+  tekst?: string;
+  class?: string;
+}
+const { route, tekst = 'Vraag jouw wijnreis aan', class: klasse } = Astro.props;
+---
+
+<a class:list={['knop', klasse]} href={aanvraagLink(route)} target="_blank" rel="noopener">
+  <span>{tekst}</span>
+  <span class="pijl" aria-hidden="true">→</span>
+  <span class="sr-only">(opent een formulier in een nieuw tabblad)</span>
+</a>

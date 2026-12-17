@@ -1,0 +1,125 @@
+---
+import { aanvraagFormulier, site } from '../../config/site';
+
+// Vaste aanvraagbalk onderin, alleen op mobiel. Verschijnt zodra de opening uit beeld is
+// en verdwijnt weer bij een andere rode knop, het aanvraagblok en de footer, zodat er nooit twee knoppen tegelijk staan.
+---
+
+<div class="mobiele-aanvraag" data-mobiele-aanvraag hidden>
+  <a class="knop mobiele-aanvraag-knop" href={aanvraagFormulier} target="_blank" rel="noopener">
+    <span>Vraag jouw wijnreis aan</span>
+    <span class="pijl" aria-hidden="true">→</span>
+    <span class="sr-only">(opent een formulier in een nieuw tabblad)</span>
+  </a>
+  <a class="mobiele-aanvraag-app" href={site.whatsapp} target="_blank" rel="noopener" aria-label="App me via WhatsApp (opent in een nieuw tabblad)">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span class="mobiele-aanvraag-app-tekst" aria-hidden="true">App</span>
+  </a>
+</div>
+
+<script>
+  const balk = document.querySelector<HTMLElement>('[data-mobiele-aanvraag]');
+  const opening = document.querySelector('.opening');
+  // Waar al een rode knop of het aanvraagblok in beeld is, blijft de balk weg
+  const eind = [
+    document.querySelector('.aanvraag'),
+    document.querySelector('.voet'),
+    ...document.querySelectorAll('main .knop:not(.mobiele-aanvraag-knop)'),
+  ].filter((el): el is Element => el !== null);
+
+  if (balk && opening && 'IntersectionObserver' in window) {
+    balk.hidden = false;
+    let openingInBeeld = true;
+    const eindInBeeld = new Set<Element>();
+
+    const bijwerken = () => {
+      balk.classList.toggle('is-zichtbaar', !openingInBeeld && eindInBeeld.size === 0);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      openingInBeeld = entry.isIntersecting;
+      bijwerken();
+    }).observe(opening);
+
+    const eindKijker = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) eindInBeeld.add(entry.target);
+        else eindInBeeld.delete(entry.target);
+      }
+      bijwerken();
+    });
+    eind.forEach((el) => eindKijker.observe(el));
+  }
+</script>
+
+<style>
+  .mobiele-aanvraag {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--papier);
+    border-top: 1px solid var(--inkt);
+    translate: 0 110%;
+    visibility: hidden;
+    transition:
+      translate 0.35s cubic-bezier(0.2, 0.6, 0.2, 1),
+      visibility 0s linear 0.35s;
+  }
+
+  .mobiele-aanvraag.is-zichtbaar {
+    translate: 0 0;
+    visibility: visible;
+    transition:
+      translate 0.35s cubic-bezier(0.2, 0.6, 0.2, 1),
+      visibility 0s;
+  }
+
+  .mobiele-aanvraag-knop {
+    flex: 1;
+    padding-block: 0.9rem;
+  }
+
+  .mobiele-aanvraag-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    width: 3.4rem;
+    border: 1px solid var(--inkt);
+    color: var(--inkt);
+    text-decoration: none;
+  }
+
+  .mobiele-aanvraag-app-tekst {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Vanaf desktop staat de aanvraag al in de navigatie */
+  @media (min-width: 60rem) {
+    .mobiele-aanvraag {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobiele-aanvraag,
+    .mobiele-aanvraag.is-zichtbaar {
+      transition: none;
+    }
+  }
+</style>

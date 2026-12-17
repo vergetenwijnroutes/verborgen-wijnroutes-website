@@ -258,6 +258,53 @@ a {
   color: var(--rood);
 }
 
+/* De rode aanvraagknop: de enige gevulde knop, alleen voor de aanvraag */
+.knop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.5rem 1.05rem 1.6rem;
+  background: var(--rood);
+  color: var(--papier);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.knop .pijl {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.knop:hover {
+  background: var(--inkt);
+}
+
+.knop:hover .pijl {
+  transform: translateX(0.3em);
+}
+
+.knop:focus-visible {
+  outline: 2px solid var(--inkt);
+  outline-offset: 3px;
+}
+
+/* Kleine geruststelling direct onder een aanvraagknop */
+.knop-zeker {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--potlood);
+}
+
 /* Foto's: rustig, nooit afgerond, met een dunne inktrand als passe-partout */
 .foto {
   position: relative;

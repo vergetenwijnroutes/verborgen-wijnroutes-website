@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import AanvraagKnop from '../AanvraagKnop.astro';
 import proeflokaal from '../../assets/fotografie/proeflokaal-corten.jpg';
 import wijnbar from '../../assets/fotografie/wijnbar-vena.jpg';
 import tafel from '../../assets/fotografie/albanese-tafel-arberi.jpg';
@@ -45,9 +46,14 @@ const fotos = [
         </p>
       </div>
 
-      <a class="doorlink reveal" href="#wijnroutes" style="--vertraging: 0.22s">
-        Ontdek de wijnroutes <span class="pijl" aria-hidden="true">→</span>
-      </a>
+      <!-- De aanvraag meteen binnen handbereik, de routes als rustiger tweede keuze -->
+      <div class="opening-acties reveal" style="--vertraging: 0.22s">
+        <AanvraagKnop class="opening-knop" />
+        <p class="knop-zeker">Vrijblijvend · binnen 2 werkdagen hoor je van mij</p>
+        <a class="doorlink" href="#wijnroutes">
+          Ontdek de wijnroutes <span class="pijl" aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
 
     <!-- Losse afdrukken op tafel: drie foto's van onderweg, een beetje scheef over elkaar -->
@@ -253,8 +259,22 @@ const fotos = [
     max-width: 34rem;
   }
 
-  .opening-tekst .doorlink {
+  .opening-acties {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    align-self: stretch;
     margin-top: 0.5rem;
+  }
+
+  /* Mobiel: de knop over de volle breedte, makkelijk met de duim */
+  .opening-acties :global(.opening-knop) {
+    align-self: stretch;
+  }
+
+  .opening-acties .doorlink {
+    margin-top: 0.75rem;
   }
 
   .opening-lijn {
@@ -276,6 +296,11 @@ const fotos = [
       grid-column: 1 / span 6;
       grid-row: 1;
       gap: 1.75rem;
+    }
+
+    .opening-acties :global(.opening-knop) {
+      align-self: flex-start;
+      justify-content: flex-start;
     }
 
     .afdrukken {

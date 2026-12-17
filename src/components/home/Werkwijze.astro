@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import AanvraagKnop from '../AanvraagKnop.astro';
 import wijntanks from '../../assets/fotografie/wijntanks.jpg';
 
 const vragen = [
@@ -35,11 +36,14 @@ const vragen = [
       }
     </ol>
 
-    <p class="werkwijze-slot lead reveal">
-      Je antwoorden leg ik naast wat ik ken. Zo kies ik de plekken die bij jullie passen en zet ik ze in een
-      volgorde die werkt. Dat krijg je als een eigen reispagina, en daar begint de voorpret al. Wil je het helemaal
-      makkelijk? Dan regel ik ook de reserveringen.
-    </p>
+    <div class="werkwijze-slot reveal">
+      <p class="lead">
+        Je antwoorden leg ik naast wat ik ken. Zo kies ik de plekken die bij jullie passen en zet ik ze in een
+        volgorde die werkt. Dat krijg je als een eigen reispagina, en daar begint de voorpret al. Wil je het helemaal
+        makkelijk? Dan regel ik ook de reserveringen.
+      </p>
+      <AanvraagKnop tekst="Vertel me wat jullie zoeken" />
+    </div>
 
     <figure class="werkwijze-foto reveal">
       <div class="foto reveal-foto">
@@ -112,7 +116,14 @@ const vragen = [
   }
 
   .werkwijze-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
     max-width: 34rem;
+  }
+
+  .werkwijze-slot .lead {
     color: var(--inkt);
   }
 
