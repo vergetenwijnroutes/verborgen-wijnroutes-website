@@ -47,7 +47,7 @@ Projectcontext voor Claude Code. Dit bestand legt de afspraken vast die met Stij
   Footer-only: /privacy (live), /algemene-voorwaarden (live), /herroepingsformulier (live). 404-pagina live (`src/pages/404.astro`: "Deze weg loopt dood.", getekende doodlopende kronkelweg met slagboom en wegwijzer, daarna een wegwijzer naar routes/inspiratie/home; noindex).
   ```
 - Navigatie: logo · Wijnroutes · Inspiratie · Mijn verhaal · knop "Vraag jouw wijnreis aan" (→ Google Form).
-- Footer: routes, Inspiratie, Mijn verhaal, contact (e-mail, WhatsApp via `wa.me`-link, Instagram), Privacy.
+- Footer: blok "Volg mee" (dec. 2026, keuze Stijn: alleen Instagram en Facebook, op beide dezelfde content, regel "De beste tips en mooiste foto's"; schakelaar `toonVolg` in `SiteFooter.astro`), routes, Inspiratie, Mijn verhaal, contact (e-mail, WhatsApp via `wa.me`-link; Instagram alleen als het blok uit staat), Privacy.
 - Paginaopbouw per pagina is besproken en vastgesteld (zie gespreksverslag); kern: elke pagina stuurt naar een wijnroute, de routepagina is de plek van de aanvraag.
 - Routepagina toont de *smaak* van een route, niet het *plan*: geen volledige dagplanning, geen klantprijzen.
 - Content als bestanden in de repo, **geen CMS**. Eén template voor routes, één voor inspiratieartikelen; nieuwe content verschijnt automatisch in overzichten, sitemap en koppelingen.

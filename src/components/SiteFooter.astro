@@ -5,14 +5,13 @@ import { navigatie, site } from '../config/site';
 
 const jaar = new Date().getFullYear();
 
-// Blok 'Volg mee' (mockup, wacht op akkoord van Stijn). Op true zetten om het te tonen.
-const toonVolg = false;
+// Blok 'Volg mee' in de footer. Op false zetten om het te verbergen.
+const toonVolg = true;
 
 // Sociale kanalen: alleen tonen wat in site.ts is ingevuld
 const kanalen = [
-  { naam: 'Instagram', wie: '@verborgenwijnroutes', wat: "Foto's van onderweg", href: site.instagram, icoon: 'instagram' },
-  { naam: 'Facebook', wie: 'Verborgen Wijnroutes', wat: 'Nieuwe verhalen en routes', href: site.facebook, icoon: 'facebook' },
-  { naam: 'LinkedIn', wie: site.oprichterVolledig, wat: 'Wie er achter zit', href: site.linkedin, icoon: 'linkedin' },
+  { naam: 'Instagram', wie: '@verborgenwijnroutes', wat: "De beste tips en mooiste foto's", href: site.instagram, icoon: 'instagram' },
+  { naam: 'Facebook', wie: 'Verborgen Wijnroutes', wat: "De beste tips en mooiste foto's", href: site.facebook, icoon: 'facebook' },
 ].filter((k) => k.href);
 ---
 
@@ -23,7 +22,7 @@ const kanalen = [
       <div class="volg-kop">
         <p class="label">Volg mee</p>
         <h2 id="volg-kop" class="volg-titel">Tussen de reizen <em>door.</em></h2>
-        <p class="volg-tekst">Wat ik proef, nieuwe adressen en waar ik aan werk deel ik op mijn kanalen.</p>
+        <p class="volg-tekst">Wat ik proef en ontdek, deel ik op Instagram en Facebook.</p>
       </div>
       <ul class="volg-lijst" role="list">
         {
@@ -36,9 +35,6 @@ const kanalen = [
                   )}
                   {k.icoon === 'facebook' && (
                     <svg viewBox="0 0 24 24"><path d="M13.5 20.5v-7h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5v7" /></svg>
-                  )}
-                  {k.icoon === 'linkedin' && (
-                    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" /><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5" /></svg>
                   )}
                 </span>
                 <span class="kanaal-naam">{k.naam}</span>
@@ -244,7 +240,7 @@ const kanalen = [
 
     .volg-lijst {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       column-gap: var(--gutter);
       border-top: none;
     }
