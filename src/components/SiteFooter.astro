@@ -4,10 +4,51 @@ import logo from '../assets/merk/logo.png';
 import { navigatie, site } from '../config/site';
 
 const jaar = new Date().getFullYear();
+
+// Sociale kanalen: alleen tonen wat in site.ts is ingevuld
+const kanalen = [
+  { naam: 'Instagram', wie: '@verborgenwijnroutes', wat: "Foto's van onderweg", href: site.instagram, icoon: 'instagram' },
+  { naam: 'Facebook', wie: 'Verborgen Wijnroutes', wat: 'Nieuwe verhalen en routes', href: site.facebook, icoon: 'facebook' },
+  { naam: 'LinkedIn', wie: site.oprichterVolledig, wat: 'Wie er achter zit', href: site.linkedin, icoon: 'linkedin' },
+].filter((k) => k.href);
 ---
 
 <footer class="voet">
   <div class="wrap">
+    <section class="volg" aria-labelledby="volg-kop">
+      <div class="volg-kop">
+        <p class="label">Volg mee</p>
+        <h2 id="volg-kop" class="volg-titel">Tussen de reizen <em>door.</em></h2>
+        <p class="volg-tekst">Wat ik proef, nieuwe adressen en waar ik aan werk deel ik op mijn kanalen.</p>
+      </div>
+      <ul class="volg-lijst" role="list">
+        {
+          kanalen.map((k) => (
+            <li>
+              <a class="kanaal" href={k.href} rel="me noopener" target="_blank">
+                <span class="kanaal-icoon" aria-hidden="true">
+                  {k.icoon === 'instagram' && (
+                    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" /></svg>
+                  )}
+                  {k.icoon === 'facebook' && (
+                    <svg viewBox="0 0 24 24"><path d="M13.5 20.5v-7h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5v7" /></svg>
+                  )}
+                  {k.icoon === 'linkedin' && (
+                    <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" /><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5" /></svg>
+                  )}
+                </span>
+                <span class="kanaal-naam">{k.naam}</span>
+                <span class="kanaal-wie">{k.wie}</span>
+                <span class="kanaal-wat">{k.wat}</span>
+                <span class="kanaal-pijl" aria-hidden="true">↗</span>
+                <span class="sr-only">(opent in een nieuw tabblad)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
     <div class="colofon">
       <div class="colofon-merk">
         <Image src={logo} alt="" width={64} height={58} densities={[1, 2]} />
@@ -29,7 +70,6 @@ const jaar = new Date().getFullYear();
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           {site.whatsapp && <li><a href={site.whatsapp} rel="noopener" target="_blank">WhatsApp me</a></li>}
-          {site.instagram && <li><a href={site.instagram} rel="me noopener" target="_blank">Instagram</a></li>}
         </ul>
       </div>
     </div>
@@ -56,11 +96,186 @@ const jaar = new Date().getFullYear();
     margin-top: var(--sectie);
   }
 
+  /* ---------- Volg mee: de sociale kanalen ---------- */
+
+  .volg {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--inkt);
+  }
+
+  .volg-kop {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .volg-titel {
+    margin: 0;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 380;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .volg-titel em {
+    color: var(--rood);
+  }
+
+  .volg-tekst {
+    max-width: 26rem;
+    color: var(--inkt-zacht);
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .volg-lijst {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--lijn);
+  }
+
+  .volg-lijst li {
+    border-bottom: 1px solid var(--lijn);
+  }
+
+  /* De colofon eronder heeft al een lijn: geen dubbele streep */
+  .volg-lijst li:last-child {
+    border-bottom: none;
+  }
+
+  .volg {
+    padding-bottom: 1rem;
+  }
+
+  .kanaal {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr auto;
+    grid-template-areas:
+      'icoon naam pijl'
+      'icoon wie pijl'
+      'icoon wat pijl';
+    column-gap: 0.9rem;
+    align-items: center;
+    padding-block: 1rem;
+    text-decoration: none;
+  }
+
+  .kanaal-icoon {
+    grid-area: icoon;
+    align-self: start;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: 0.15rem;
+    color: var(--inkt);
+    transition: color 0.3s ease;
+  }
+
+  .kanaal-icoon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kanaal-naam {
+    grid-area: naam;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .kanaal-wie {
+    grid-area: wie;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--inkt-zacht);
+  }
+
+  .kanaal-wat {
+    grid-area: wat;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--potlood);
+  }
+
+  .kanaal-pijl {
+    grid-area: pijl;
+    font-family: var(--mono);
+    color: var(--potlood);
+    transition: color 0.3s ease, translate 0.3s ease;
+  }
+
+  .kanaal:hover .kanaal-naam {
+    font-style: italic;
+    color: var(--rood);
+  }
+
+  .kanaal:hover .kanaal-icoon,
+  .kanaal:hover .kanaal-pijl {
+    color: var(--rood);
+  }
+
+  .kanaal:hover .kanaal-pijl {
+    translate: 0.15em -0.15em;
+  }
+
+  @media (min-width: 48rem) {
+    .volg {
+      grid-template-columns: 5fr 7fr;
+      column-gap: var(--gutter);
+      align-items: end;
+      padding-block: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .volg-lijst {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: var(--gutter);
+      border-top: none;
+    }
+
+    .volg-lijst li {
+      border-top: 1px solid var(--inkt);
+      border-bottom: none;
+    }
+
+    .kanaal {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'icoon pijl'
+        'naam naam'
+        'wie wie'
+        'wat wat';
+      row-gap: 0.25rem;
+      padding-top: 1.1rem;
+    }
+
+    .kanaal-icoon {
+      margin: 0 0 0.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kanaal-pijl,
+    .kanaal-icoon {
+      transition: none;
+    }
+  }
+
   .colofon {
     display: grid;
     gap: 2.5rem;
     padding-block: 2.5rem 3rem;
-    border-top: 1px solid var(--inkt);
+    border-top: 1px solid var(--lijn);
   }
 
   .colofon-merk {
