@@ -58,7 +58,7 @@ export function organisatie() {
     name: site.naam,
     url: site.url,
     email: site.email,
-    sameAs: [site.instagram],
+    sameAs: [site.instagram, site.facebook].filter(Boolean),
     description: site.omschrijving,
     logo: logoUrl,
     founder: { '@id': persoonId },
