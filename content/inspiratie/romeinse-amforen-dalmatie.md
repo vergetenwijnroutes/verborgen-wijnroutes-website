@@ -8,9 +8,9 @@ seoOmschrijving: "Ontdek de antieke wijncultuur van Dalmatië. Een Romeins wrak 
 datum: 2026-12-21
 categorie: Wijnreizen
 route: split
-hoofdfoto: ../../src/assets/fotografie/cobo-amfoor-kelder.jpg
-hoofdfotoAlt: "Een oude stenen amfoor op een mozaïekvloer, voor rijen eikenhouten vaten en wijnrekken onder bakstenen bogen"
-hoofdfotoBijschrift: "Een amfoor in de kelder van Çobo Winery, Berat (Albanië)."
+hoofdfoto: ../../src/assets/fotografie/amforen-voorbeeld.jpg
+hoofdfotoAlt: "Grote, bolle aardewerken amforen in rood en zandkleurig terracotta onder een afdak van golfplaat, met daarachter een laag stenen muurtje en losse stenen blokken"
+hoofdfotoBijschrift: "Voorbeeld van amforen."
 ---
 
 Wijn bestaat al langer dan wij soms doorhebben. Amforen zien we nog steeds bij wijnlanden met een oude wijncultuur, waaronder bijvoorbeeld Kroatië en [Albanië](/wijnroutes/tirana).
