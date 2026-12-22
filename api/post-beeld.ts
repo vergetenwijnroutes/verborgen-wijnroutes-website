@@ -12,6 +12,9 @@
 //   label       optioneel   klein in hoofdletters bovenaan, met lijn eronder
 //   accent      optioneel   cursief in Kallmet-rood, onder de titel
 //   tekst       optioneel   korte tekstregel onder de kop
+//   stijl       optioneel   "slide" = carrouselslide (foto recht over de volle breedte)
+//   nummer      optioneel   alleen bij stijl=slide: groot rood cijfer boven de kop (bijv. 01)
+//   fig         optioneel   nummer achter "Fig." (standaard 1)
 //
 // Voorbeeld:
 //   /api/post-beeld?label=Nieuw&titel=Wijn%20in&accent=Tirana&bijschrift=Wijnbar%20Vena%2C%20Tirana.
@@ -309,6 +312,84 @@ function beeld(o: { label: string; titel: string; accent: string; tekst: string;
   );
 }
 
+// Carrouselslide (stijl=slide, dec. 2026, keuze Stijn): rustiger dan de afdruk.
+// Label met haarlijn, optioneel een groot cursief cijfer in Kallmet-rood, kop en korte tekst,
+// en de foto recht (niet gekanteld) over de volle breedte in een witte rand met "Fig. n".
+// Geen slidenummer en geen tekst onderaan.
+function slide(o: { label: string; titel: string; accent: string; tekst: string; bijschrift: string; foto: string; nummer: string; fig: string }) {
+  const kop = o.nummer ? 84 : regels(o.titel, 104, 0.47) + regels(o.accent, 104, 0.44) > 4 ? 88 : 104;
+  const kopStijl: Stijl = { fontFamily: 'Newsreader', fontWeight: 400, fontSize: kop, lineHeight: 1.06, letterSpacing: '-0.02em' };
+  return h(
+    'div',
+    {
+      style: {
+        width: BREEDTE,
+        height: HOOGTE,
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '88px 88px 0',
+        backgroundColor: KLEUR.papier,
+        color: KLEUR.inkt,
+        fontFamily: 'Newsreader',
+      },
+    },
+    o.label
+      ? h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              paddingBottom: 26,
+              borderBottom: `2px solid ${KLEUR.inkt}`,
+              fontFamily: 'IBM Plex Mono',
+              fontWeight: 500,
+              fontSize: 24,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: KLEUR.olijf,
+            },
+          },
+          o.label,
+        )
+      : null,
+    o.nummer
+      ? h(
+          'div',
+          { style: { display: 'flex', marginTop: 10, marginLeft: -6, fontFamily: 'Newsreader', fontStyle: 'italic', fontSize: 240, lineHeight: 1, color: KLEUR.rood } },
+          o.nummer,
+        )
+      : null,
+    h(
+      'div',
+      { style: { display: 'flex', flexDirection: 'column', marginTop: o.nummer ? 18 : 56 } },
+      h('div', { style: { ...kopStijl, color: KLEUR.inkt } }, o.titel),
+      o.accent ? h('div', { style: { ...kopStijl, fontStyle: 'italic', color: KLEUR.rood } }, o.accent) : null,
+    ),
+    o.tekst
+      ? h('div', { style: { display: 'flex', marginTop: 22, maxWidth: 864, fontSize: o.nummer ? 40 : 38, lineHeight: 1.38, color: KLEUR.inktZacht } }, o.tekst)
+      : null,
+    h(
+      'div',
+      { style: { display: 'flex', flexGrow: 1, flexShrink: 1, minHeight: 0, padding: '48px 0 88px' } },
+      h(
+        'div',
+        { style: { display: 'flex', flexDirection: 'column', width: '100%', height: '100%', padding: '18px 18px 0', backgroundColor: KLEUR.afdruk } },
+        h(
+          'div',
+          { style: { display: 'flex', flexGrow: 1, minHeight: 0, backgroundColor: '#EBE5D9' } },
+          h('img', { src: o.foto, style: { width: '100%', height: '100%', objectFit: 'cover' } }),
+        ),
+        h(
+          'div',
+          { style: { display: 'flex', gap: 14, padding: '18px 0 22px', fontFamily: 'IBM Plex Mono', fontSize: 22, lineHeight: 1.35, color: KLEUR.potlood } },
+          h('span', { style: { flexShrink: 0, fontWeight: 500, color: KLEUR.inkt } }, `Fig. ${o.fig || '1'}`),
+          h('span', { style: { flexGrow: 1, flexShrink: 1, minWidth: 0 } }, o.bijschrift),
+        ),
+      ),
+    ),
+  );
+}
+
 // ---------- Handler ----------
 
 export async function GET(request: Request): Promise<Response> {
@@ -325,7 +406,11 @@ export async function GET(request: Request): Promise<Response> {
     if (!fotoParam) throw new Fout(400, 'Parameter "foto" ontbreekt.');
     const foto = await naarDataUri(await haalFoto(controleerFotoUrl(fotoParam)));
 
-    const afbeelding = new ImageResponse(beeld({ ...invoer, foto }) as never, {
+    const isSlide = params.get('stijl') === 'slide';
+    const nummer = (params.get('nummer') ?? '').trim().slice(0, 3);
+    const fig = (params.get('fig') ?? '1').replace(/[^0-9]/g, '').slice(0, 2) || '1';
+    const opmaak = isSlide ? slide({ ...invoer, foto, nummer, fig }) : beeld({ ...invoer, foto });
+    const afbeelding = new ImageResponse(opmaak as never, {
       width: BREEDTE,
       height: HOOGTE,
       fonts: fonts as never,
