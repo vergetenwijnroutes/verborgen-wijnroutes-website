@@ -144,6 +144,34 @@ const instellingen = {
       }
     };
 
+    // Klikken naar het aanvraagformulier en WhatsApp meten. Het formulier zelf staat bij Google,
+    // dus een verzonden aanvraag zien we hier niet; alleen dat iemand het formulier opent.
+    document.addEventListener('click', (e) => {
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+      if (!link) return;
+      const w = window as any;
+      if (link.href.startsWith('https://docs.google.com/forms/')) {
+        const bestemming = new URL(link.href).searchParams.get('entry.1648549759') ?? 'niet ingevuld';
+        w.gtag?.('event', 'aanvraag_geopend', { bestemming, pagina: location.pathname });
+        w.fbq?.('trackCustom', 'AanvraagGeopend', { bestemming });
+      } else if (link.href.startsWith('https://wa.me/')) {
+        w.gtag?.('event', 'contact_whatsapp', { pagina: location.pathname });
+        w.fbq?.('track', 'Contact');
+      }
+    });
+
+    // Bij intrekken de cookies van Google en Meta weer weghalen
+    const ruimOp = (voorvoegsels: string[]) => {
+      const domeinen = ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')];
+      document.cookie.split(';').forEach((c) => {
+        const naam = c.split('=')[0].trim();
+        if (!voorvoegsels.some((v) => naam.startsWith(v))) return;
+        domeinen.forEach((d) => {
+          document.cookie = `${naam}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ''}`;
+        });
+      });
+    };
+
     const toon = () => {
       const k = lees();
       vink('statistieken').checked = k?.statistieken ?? false;
@@ -166,7 +194,11 @@ const instellingen = {
       // Toestemming ingetrokken: opnieuw laden, dan draait er niets meer
       const ingetrokken =
         (vorige?.statistieken && !statistieken) || (vorige?.advertenties && !advertenties);
-      if (ingetrokken && instellingen.actief) location.reload();
+      if (ingetrokken && instellingen.actief) {
+        if (vorige?.statistieken && !statistieken) ruimOp(['_ga', '_gid']);
+        if (vorige?.advertenties && !advertenties) ruimOp(['_fbp', '_fbc']);
+        location.reload();
+      }
       else laad(k);
     };
 

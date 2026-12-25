@@ -52,6 +52,6 @@ export const navigatie = [
 // Zolang `actief` false is, verschijnt de banner alleen als voorbeeld met ?cookies=voorbeeld in de url.
 export const tracking = {
   actief: false,
-  ga4: '', // meet-ID, begint met G-
-  metaPixel: '', // Pixel-ID uit Meta Events Manager
+  ga4: 'G-LDPQ3PLMXF', // meet-ID, begint met G-
+  metaPixel: '1050700234753764', // Pixel-ID uit Meta Events Manager
 };
