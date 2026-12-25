@@ -49,9 +49,9 @@ export const navigatie = [
 ];
 
 // Statistieken (GA4) en advertenties (Meta Pixel). Laden pas na toestemming via de cookiebanner.
-// Zolang `actief` false is, verschijnt de banner alleen als voorbeeld met ?cookies=voorbeeld in de url.
+// Staat `actief` op false, dan verschijnt de banner alleen als voorbeeld met ?cookies=voorbeeld in de url.
 export const tracking = {
-  actief: false,
+  actief: true,
   ga4: 'G-LDPQ3PLMXF', // meet-ID, begint met G-
   metaPixel: '1050700234753764', // Pixel-ID uit Meta Events Manager
 };
