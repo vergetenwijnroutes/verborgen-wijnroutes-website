@@ -19,7 +19,7 @@ Voor vragen over je gegevens of over deze verklaring kun je mailen naar info@ver
 
 ## Welke gegevens we verwerken
 
-We verwerken alleen gegevens die je zelf aan ons geeft of die nodig zijn om de website te laten werken.
+We verwerken alleen gegevens die je zelf aan ons geeft of die nodig zijn om de website te laten werken. Met je toestemming meten we ook hoe je de website gebruikt.
 
 - **Contactgegevens:** naam, e-mailadres en telefoonnummer.
 - **Reiswensen:** Reisperiode, aantal personen, gewenste regio, budget en wijnvoorkeuren, zoals je die invult in het kennismakingsformulier of per mail deelt.
@@ -46,7 +46,7 @@ We gebruiken je gegevens niet voor geautomatiseerde besluitvorming en we verkope
 
 ## Met wie we je gegevens delen
 
-We delen je gegevens alleen als dat nodig is om je reis te regelen of de website te laten werken.
+We delen je gegevens alleen als dat nodig is om je reis te regelen of de website te laten werken, of als je daar toestemming voor geeft.
 
 - **Wijnhuizen, wijnbars en agriturismo's:** pas nadat je hebt besloten te boeken, en alleen wat zij nodig hebben, zoals je naam, de datum en het aantal personen. Zij zijn daarna zelf verantwoordelijk voor die gegevens.
 - **Tikkie en onze bank (Revolut):** voor het verwerken van je betaling via een Tikkie of een bankoverschrijving.
@@ -59,7 +59,7 @@ We delen je gegevens alleen als dat nodig is om je reis te regelen of de website
 
 Met partijen die gegevens namens ons verwerken, hebben we een verwerkersovereenkomst.
 
-**Buiten de Europese Unie.** Sommige wijnhuizen en agriturismo's waarmee we werken, liggen buiten de EU, bijvoorbeeld in Albanië. Boek je daar een bezoek, dan sturen we je naam, de datum en het aantal personen naar die aanbieder. Dat is nodig om de afspraak voor je te maken. Houd er rekening mee dat de privacyregels in die landen minder streng kunnen zijn dan in de EU. Sommige diensten die we gebruiken, zoals Vercel, GitHub, Google, Meta en WhatsApp, kunnen gegevens opslaan in de Verenigde Staten. Die bedrijven zijn verplicht je gegevens daar even goed te beschermen als in de EU.
+**Buiten de Europese Unie.** Sommige wijnhuizen en agriturismo's waarmee we werken, liggen buiten de EU, bijvoorbeeld in Albanië. Boek je daar een bezoek, dan sturen we je naam, contactgegevens, de datum en het aantal personen naar die aanbieder. Dat is nodig om de afspraak voor je te maken. Houd er rekening mee dat de privacyregels in die landen minder streng kunnen zijn dan in de EU. Sommige diensten die we gebruiken, zoals Vercel, GitHub, Google, Meta en WhatsApp, kunnen gegevens opslaan in de Verenigde Staten. Die bedrijven zijn verplicht je gegevens daar even goed te beschermen als in de EU.
 
 **Reispagina's.** Je persoonlijke reispagina staat op ons eigen domein, wordt gehost via Vercel en is alleen bereikbaar via een niet-openbare link en niet vindbaar in zoekmachines.
 
