@@ -47,3 +47,11 @@ export const navigatie = [
   { label: 'Inspiratie', href: '/inspiratie' },
   { label: 'Mijn verhaal', href: '/mijn-verhaal' },
 ];
+
+// Statistieken (GA4) en advertenties (Meta Pixel). Laden pas na toestemming via de cookiebanner.
+// Zolang `actief` false is, verschijnt de banner alleen als voorbeeld met ?cookies=voorbeeld in de url.
+export const tracking = {
+  actief: false,
+  ga4: '', // meet-ID, begint met G-
+  metaPixel: '', // Pixel-ID uit Meta Events Manager
+};

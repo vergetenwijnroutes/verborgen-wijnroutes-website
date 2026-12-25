@@ -105,6 +105,8 @@ Projectcontext voor Claude Code. Dit bestand legt de afspraken vast die met Stij
 
 - Fotobank voor Instagram (dec. 2026): `public/fotobank/*.jpg` (max. 1350 px, zonder EXIF/GPS). Alleen bedoeld als bron voor de n8n-socialflow (tabel *Verborgen Wijnroutes | Fotobank*) en `/api/post-beeld`; nergens op de site gelinkt, niet in de sitemap. Noindex via `X-Robots-Tag: noindex, noimageindex` voor `/fotobank/(.*)` in `vercel.json`; niet blokkeren in robots.txt. Champagnekast en mortadella mogen hier wel in (keuze Stijn); op de site zelf blijven ze ongebruikt.
 
+- Cookiebanner (dec. 2026, mockup, nog niet actief): `src/components/CookieKeuze.astro` in `BaseLayout`, instellingen in `tracking` (`src/config/site.ts`: `actief`, `ga4`, `metaPixel`). Zelf gebouwd, geen Cookiebot (keuze in overleg). Weigeren en Accepteren zijn twee gelijke omlijnde knoppen (geen rode knop, die blijft voor de aanvraag), "Zelf kiezen" toont Statistieken (GA4) en Advertenties (Meta Pixel). Er laadt niets van Google of Meta vóór toestemming; keuze in `localStorage` (`vw-cookies`), na een jaar opnieuw vragen; intrekken herlaadt de pagina. Footerlink "Cookies" om de keuze te wijzigen. Zolang `actief` false is, alleen te zien met `?cookies=voorbeeld` (niets bewaard of geladen). Pas live zetten als Stijn de nieuwe cookietekst voor de privacyverklaring heeft aangeleverd en de ID's bekend zijn.
+
 - Meta-domeinverificatie (dec. 2026): `<meta name="facebook-domain-verification" …>` in de `<head>` van `BaseLayout.astro`, voor het bedrijfsportfolio van Verborgen Wijnroutes (advertenties). Laten staan; zonder deze tag kan Meta de verificatie intrekken.
 
 ## Nog open

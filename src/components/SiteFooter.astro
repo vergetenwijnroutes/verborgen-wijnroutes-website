@@ -82,6 +82,7 @@ const kanalen = [
         <a href="/algemene-voorwaarden">Algemene voorwaarden</a>
         <a href="/privacy">Privacy</a>
         <a href="/herroepingsformulier">Herroeping</a>
+        <button type="button" class="onderregel-knop" data-cookies-openen hidden>Cookies</button>
       </span>
     </p>
   </div>
@@ -346,8 +347,25 @@ const kanalen = [
     text-decoration: none;
   }
 
-  .onderregel a:hover {
+  .onderregel a:hover,
+  .onderregel-knop:hover {
     color: var(--rood);
+  }
+
+  /* Opent de cookiebanner opnieuw; ziet eruit als de links ernaast */
+  .onderregel-knop {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .onderregel-knop[hidden] {
+    display: none;
   }
 
   .onderregel-kvk {

@@ -9,6 +9,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import CookieKeuze from '../components/CookieKeuze.astro';
 import { site } from '../config/site';
 import { schoonPad } from '../lib/pad';
 import { websiteId } from '../config/structured-data';
@@ -123,6 +124,7 @@ const alleData = noindex ? [] : [webpagina, ...data];
       <slot />
     </main>
     <SiteFooter />
+    <CookieKeuze />
 
     <script>
       // Zachte reveal bij scrollen. Zonder JS of met "minder beweging" is alles direct zichtbaar.

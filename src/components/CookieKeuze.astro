@@ -1,0 +1,408 @@
+---
+import { tracking } from '../config/site';
+
+// Cookiebanner voor statistieken (GA4) en advertenties (Meta Pixel).
+// Er laadt niets van Google of Meta voordat de bezoeker kiest. Weigeren is even makkelijk als accepteren.
+// Zolang tracking.actief false is, verschijnt de banner alleen als voorbeeld met ?cookies=voorbeeld.
+const instellingen = {
+  actief: tracking.actief,
+  ga4: tracking.ga4,
+  metaPixel: tracking.metaPixel,
+};
+---
+
+<section
+  class="cookies"
+  data-cookies
+  data-instellingen={JSON.stringify(instellingen)}
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookiebanner-kop"
+  hidden
+>
+  <div class="cookies-binnen">
+    <p class="label cookies-label">Cookies</p>
+    <h2 class="cookies-kop" id="cookiebanner-kop">Even over cookies</h2>
+    <p class="cookies-tekst">
+      Ik wil graag zien welke routes en verhalen je leest, en mijn advertenties op Instagram en Facebook laten aansluiten
+      bij wat je interessant vindt. Daarvoor gebruik ik cookies van Google en Meta. Dat doe ik alleen als jij dat goed vindt.{' '}
+      <a href="/privacy#cookies">Meer in de privacyverklaring</a>.
+    </p>
+
+    <div class="cookies-keuzes" data-cookies-keuzes hidden>
+      <div class="cookies-keuze">
+        <span class="cookies-vak cookies-vak--vast" aria-hidden="true">✓</span>
+        <span>
+          <span class="cookies-keuze-naam">Noodzakelijk</span>
+          <span class="cookies-keuze-tekst">Altijd aan. Hiermee onthoudt de site je keuze.</span>
+        </span>
+      </div>
+      <label class="cookies-keuze">
+        <input type="checkbox" name="statistieken" data-cookies-vink="statistieken" />
+        <span class="cookies-vak" aria-hidden="true"></span>
+        <span>
+          <span class="cookies-keuze-naam">Statistieken</span>
+          <span class="cookies-keuze-tekst">Google Analytics laat me zien welke pagina's gelezen worden.</span>
+        </span>
+      </label>
+      <label class="cookies-keuze">
+        <input type="checkbox" name="advertenties" data-cookies-vink="advertenties" />
+        <span class="cookies-vak" aria-hidden="true"></span>
+        <span>
+          <span class="cookies-keuze-naam">Advertenties</span>
+          <span class="cookies-keuze-tekst">
+            De Meta Pixel meet of mijn advertenties op Instagram en Facebook werken, zodat ik ze kan tonen aan mensen die
+            van wijnreizen houden.
+          </span>
+        </span>
+      </label>
+    </div>
+
+    <div class="cookies-acties">
+      <button type="button" class="cookies-knop" data-cookies-actie="weigeren">Weigeren</button>
+      <button type="button" class="cookies-knop" data-cookies-actie="accepteren">Accepteren</button>
+      <button type="button" class="cookies-knop cookies-knop--breed" data-cookies-actie="opslaan" hidden>
+        Keuze opslaan
+      </button>
+    </div>
+    <button type="button" class="cookies-zelf" data-cookies-actie="zelf" aria-expanded="false">Zelf kiezen</button>
+  </div>
+</section>
+
+<script>
+  type Keuze = { v: 1; statistieken: boolean; advertenties: boolean; datum: string };
+  type Instellingen = { actief: boolean; ga4: string; metaPixel: string };
+
+  const SLEUTEL = 'vw-cookies';
+  // Na een jaar vragen we opnieuw
+  const GELDIG_MS = 365 * 24 * 60 * 60 * 1000;
+
+  const banner = document.querySelector<HTMLElement>('[data-cookies]');
+  if (banner) {
+    const instellingen: Instellingen = JSON.parse(banner.dataset.instellingen ?? '{}');
+    const voorbeeld = new URLSearchParams(location.search).get('cookies') === 'voorbeeld';
+    const inGebruik = instellingen.actief || voorbeeld;
+
+    const keuzes = banner.querySelector<HTMLElement>('[data-cookies-keuzes]')!;
+    const zelf = banner.querySelector<HTMLButtonElement>('[data-cookies-actie="zelf"]')!;
+    const opslaan = banner.querySelector<HTMLButtonElement>('[data-cookies-actie="opslaan"]')!;
+    const vink = (naam: string) => banner.querySelector<HTMLInputElement>(`[data-cookies-vink="${naam}"]`)!;
+
+    const lees = (): Keuze | null => {
+      try {
+        const k = JSON.parse(localStorage.getItem(SLEUTEL) ?? 'null') as Keuze | null;
+        if (!k || k.v !== 1 || Date.now() - Date.parse(k.datum) > GELDIG_MS) return null;
+        return k;
+      } catch {
+        return null;
+      }
+    };
+
+    // Scripts van Google en Meta pas laden na toestemming, en alleen met een ID
+    let ga4Geladen = false;
+    let metaGeladen = false;
+    const laad = (k: Keuze) => {
+      if (!instellingen.actief) return;
+      const w = window as any;
+
+      if (k.statistieken && instellingen.ga4 && !ga4Geladen) {
+        ga4Geladen = true;
+        w.dataLayer = w.dataLayer || [];
+        w.gtag = function () {
+          w.dataLayer.push(arguments);
+        };
+        w.gtag('consent', 'default', {
+          analytics_storage: 'granted',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+        w.gtag('js', new Date());
+        w.gtag('config', instellingen.ga4);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(instellingen.ga4)}`;
+        document.head.appendChild(s);
+      }
+
+      if (k.advertenties && instellingen.metaPixel && !metaGeladen) {
+        metaGeladen = true;
+        const fbq: any = function () {
+          fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+        };
+        fbq.push = fbq;
+        fbq.loaded = true;
+        fbq.version = '2.0';
+        fbq.queue = [];
+        w.fbq = w._fbq = fbq;
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(s);
+        fbq('init', instellingen.metaPixel);
+        fbq('track', 'PageView');
+      }
+    };
+
+    const toon = () => {
+      const k = lees();
+      vink('statistieken').checked = k?.statistieken ?? false;
+      vink('advertenties').checked = k?.advertenties ?? false;
+      banner.hidden = false;
+      document.documentElement.classList.add('cookies-open');
+    };
+
+    const sluit = () => {
+      banner.hidden = true;
+      document.documentElement.classList.remove('cookies-open');
+    };
+
+    const bewaar = (statistieken: boolean, advertenties: boolean) => {
+      const vorige = lees();
+      const k: Keuze = { v: 1, statistieken, advertenties, datum: new Date().toISOString() };
+      // In de voorbeeldweergave bewaren we niets
+      if (instellingen.actief) localStorage.setItem(SLEUTEL, JSON.stringify(k));
+      sluit();
+      // Toestemming ingetrokken: opnieuw laden, dan draait er niets meer
+      const ingetrokken =
+        (vorige?.statistieken && !statistieken) || (vorige?.advertenties && !advertenties);
+      if (ingetrokken && instellingen.actief) location.reload();
+      else laad(k);
+    };
+
+    banner.addEventListener('click', (e) => {
+      const actie = (e.target as HTMLElement).closest<HTMLElement>('[data-cookies-actie]')?.dataset.cookiesActie;
+      if (actie === 'accepteren') bewaar(true, true);
+      if (actie === 'weigeren') bewaar(false, false);
+      if (actie === 'opslaan') bewaar(vink('statistieken').checked, vink('advertenties').checked);
+      if (actie === 'zelf') {
+        const open = keuzes.hidden;
+        keuzes.hidden = !open;
+        opslaan.hidden = !open;
+        zelf.setAttribute('aria-expanded', String(open));
+        zelf.textContent = open ? 'Terug' : 'Zelf kiezen';
+      }
+    });
+
+    if (inGebruik) {
+      // Link "Cookies" in de footer om de keuze later te wijzigen
+      document.querySelectorAll<HTMLElement>('[data-cookies-openen]').forEach((knop) => {
+        knop.hidden = false;
+        knop.addEventListener('click', toon);
+      });
+
+      const k = lees();
+      if (k && !voorbeeld) laad(k);
+      else toon();
+    }
+  }
+</script>
+
+<style>
+  .cookies {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 60;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--papier);
+    border-top: 1px solid var(--inkt);
+    box-shadow: 0 -0.75rem 2rem color-mix(in srgb, var(--inkt) 10%, transparent);
+  }
+
+  .cookies[hidden] {
+    display: none;
+  }
+
+  .cookies-binnen {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.25rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  .cookies-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--rood);
+  }
+
+  .cookies-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--lijn);
+  }
+
+  .cookies-kop {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .cookies-tekst {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--inkt-zacht);
+  }
+
+  .cookies-tekst a {
+    color: var(--inkt);
+    text-decoration-color: var(--rood);
+    text-underline-offset: 0.2em;
+  }
+
+  .cookies-keuzes {
+    display: grid;
+    border-top: 1px solid var(--lijn);
+  }
+
+  .cookies-keuzes[hidden] {
+    display: none;
+  }
+
+  .cookies-keuze {
+    position: relative;
+    display: flex;
+    gap: 0.85rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--lijn);
+  }
+
+  label.cookies-keuze {
+    cursor: pointer;
+  }
+
+  .cookies-keuze input {
+    position: absolute;
+    opacity: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.15rem 0 0;
+  }
+
+  .cookies-vak {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    border: 1px solid var(--inkt);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--papier);
+  }
+
+  .cookies-vak--vast {
+    background: var(--potlood);
+    border-color: var(--potlood);
+  }
+
+  .cookies-keuze input:checked + .cookies-vak {
+    background: var(--inkt);
+  }
+
+  .cookies-keuze input:checked + .cookies-vak::before {
+    content: '✓';
+  }
+
+  .cookies-keuze input:focus-visible + .cookies-vak {
+    outline: 2px solid var(--rood);
+    outline-offset: 2px;
+  }
+
+  .cookies-keuze-naam {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cookies-keuze-tekst {
+    display: block;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--inkt-zacht);
+  }
+
+  .cookies-acties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  /* Twee gelijke knoppen: weigeren weegt even zwaar als accepteren. De rode knop blijft voor de aanvraag. */
+  .cookies-knop {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--inkt);
+    background: transparent;
+    color: var(--inkt);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .cookies-knop:hover {
+    background: var(--inkt);
+    color: var(--papier);
+  }
+
+  .cookies-knop:focus-visible,
+  .cookies-zelf:focus-visible {
+    outline: 2px solid var(--rood);
+    outline-offset: 3px;
+  }
+
+  .cookies-knop--breed {
+    grid-column: 1 / -1;
+  }
+
+  .cookies-knop[hidden] {
+    display: none;
+  }
+
+  .cookies-zelf {
+    justify-self: start;
+    padding: 0 0 0.2em;
+    border: 0;
+    background: linear-gradient(var(--rood), var(--rood)) left 100% / 100% 1px no-repeat;
+    color: var(--inkt);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .cookies-zelf:hover {
+    color: var(--rood);
+  }
+
+  /* De vaste aanvraagbalk wijkt zolang de banner open is */
+  :global(html.cookies-open .mobiele-aanvraag) {
+    display: none;
+  }
+
+  /* Vanaf tablet een los kaartje linksonder, als een bijlage bij het blad */
+  @media (min-width: 48rem) {
+    .cookies {
+      inset: auto auto 1.5rem 1.5rem;
+      width: min(27rem, calc(100vw - 3rem));
+      border: 1px solid var(--inkt);
+    }
+
+    .cookies-binnen {
+      padding: 1.5rem;
+    }
+  }
+</style>
