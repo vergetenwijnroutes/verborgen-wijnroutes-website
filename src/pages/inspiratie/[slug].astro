@@ -31,7 +31,11 @@ const minuten = leestijd(artikel);
 
 // De tekst wordt bij elke tussenkop (##) in stukken geknipt, zodat foto's uit de
 // frontmatter (veld `na`) op de goede plek tussen de alinea's komen.
-const html = artikel.rendered?.html ?? '';
+// Links naar andere websites (bijv. bronnen) openen in een nieuw tabblad.
+const html = (artikel.rendered?.html ?? '').replace(
+  /<a href="(https?:\/\/[^"]+)"/g,
+  (tag, href) => (href.startsWith(site.url) ? tag : `<a href="${href}" target="_blank" rel="noopener"`),
+);
 const stukken = html.split(/(?=<h2[\s>])/);
 let fig = d.hoofdfoto ? 1 : 0;
 const delen = stukken.map((stuk, i) => ({
