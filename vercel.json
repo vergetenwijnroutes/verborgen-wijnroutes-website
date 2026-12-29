@@ -15,7 +15,7 @@
   ],
   "rewrites": [
     {
-      "source": "/social/:code([A-Za-z0-9_-]+).jpg",
+      "source": "/social/:code([A-Za-z0-9_-]+)/slide.jpg",
       "destination": "/api/post-beeld?code=:code"
     }
   ],

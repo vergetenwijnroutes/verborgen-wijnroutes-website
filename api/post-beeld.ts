@@ -17,7 +17,7 @@
 //   fig         optioneel   nummer achter "Fig." (standaard 1)
 //   punt        optioneel   alleen bij stijl=slide, 2 tot 4 keer: "Kop|uitleg"; alle punten op één slide, zonder foto
 //
-// Vaste JPG-link: /social/<code>.jpg (rewrite in vercel.json), met als code de hele querystring in base64url.
+// Vaste JPG-link: /social/<code>/slide.jpg (rewrite in vercel.json), met als code de hele querystring in base64url.
 // Zelfde beeld, maar als JPEG en zonder querystring; voor Buffer/Facebook, dat over de gewone link viel (dec. 2026).
 //
 // Bij stijl=slide zijn foto en bijschrift niet verplicht: zonder foto komt er alleen tekst.
@@ -431,7 +431,7 @@ function puntenSlide(o: { label: string; punten: { kop: string; tekst: string }[
 export async function GET(request: Request): Promise<Response> {
   try {
     const url = new URL(request.url);
-    const code = url.searchParams.get('code') ?? url.pathname.match(/^\/social\/([\w-]+)\.jpg$/)?.[1] ?? '';
+    const code = url.searchParams.get('code') ?? url.pathname.match(/^\/social\/([\w-]+)\/slide\.jpg$/)?.[1] ?? '';
     const params = code ? new URLSearchParams(Buffer.from(code, 'base64url').toString('utf8')) : url.searchParams;
     const isSlide = params.get('stijl') === 'slide';
     const punten = isSlide
