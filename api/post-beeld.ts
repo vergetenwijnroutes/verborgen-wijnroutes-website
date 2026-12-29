@@ -17,6 +17,9 @@
 //   fig         optioneel   nummer achter "Fig." (standaard 1)
 //   punt        optioneel   alleen bij stijl=slide, 2 tot 4 keer: "Kop|uitleg"; alle punten op één slide, zonder foto
 //
+// Vaste JPG-link: /social/<code>.jpg (rewrite in vercel.json), met als code de hele querystring in base64url.
+// Zelfde beeld, maar als JPEG en zonder querystring; voor Buffer/Facebook, dat over de gewone link viel (dec. 2026).
+//
 // Bij stijl=slide zijn foto en bijschrift niet verplicht: zonder foto komt er alleen tekst.
 //
 // Voorbeeld:
@@ -427,7 +430,9 @@ function puntenSlide(o: { label: string; punten: { kop: string; tekst: string }[
 
 export async function GET(request: Request): Promise<Response> {
   try {
-    const params = new URL(request.url).searchParams;
+    const url = new URL(request.url);
+    const code = url.searchParams.get('code') ?? url.pathname.match(/^\/social\/([\w-]+)\.jpg$/)?.[1] ?? '';
+    const params = code ? new URLSearchParams(Buffer.from(code, 'base64url').toString('utf8')) : url.searchParams;
     const isSlide = params.get('stijl') === 'slide';
     const punten = isSlide
       ? params.getAll('punt').slice(0, 4).map((p) => {
@@ -465,6 +470,18 @@ export async function GET(request: Request): Promise<Response> {
     });
     // Eerst volledig renderen, zodat een fout een nette 500 geeft in plaats van een kapotte PNG
     const png = await afbeelding.arrayBuffer();
+    if (code) {
+      const jpg = await sharp(Buffer.from(png)).flatten({ background: KLEUR.papier }).jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toBuffer();
+      return new Response(new Uint8Array(jpg), {
+        status: 200,
+        headers: {
+          'content-type': 'image/jpeg',
+          'content-length': String(jpg.byteLength),
+          'cache-control': 'public, max-age=86400, s-maxage=2592000',
+          'x-robots-tag': 'noindex',
+        },
+      });
+    }
     return new Response(png, { status: 200, headers: afbeelding.headers });
   } catch (fout) {
     const status = fout instanceof Fout ? fout.status : 500;
