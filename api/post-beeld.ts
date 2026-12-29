@@ -15,6 +15,9 @@
 //   stijl       optioneel   "slide" = carrouselslide (foto recht over de volle breedte)
 //   nummer      optioneel   alleen bij stijl=slide: groot rood cijfer boven de kop (bijv. 01)
 //   fig         optioneel   nummer achter "Fig." (standaard 1)
+//   punt        optioneel   alleen bij stijl=slide, 2 tot 4 keer: "Kop|uitleg"; alle punten op één slide, zonder foto
+//
+// Bij stijl=slide zijn foto en bijschrift niet verplicht: zonder foto komt er alleen tekst.
 //
 // Voorbeeld:
 //   /api/post-beeld?label=Nieuw&titel=Wijn%20in&accent=Tirana&bijschrift=Wijnbar%20Vena%2C%20Tirana.
@@ -54,12 +57,13 @@ const MAX_LENGTE = { label: 48, titel: 90, accent: 60, tekst: 180, bijschrift: 7
 const lettertype = (pakket: string, bestand: string) =>
   readFileSync(new URL(`../node_modules/@fontsource/${pakket}/files/${bestand}`, import.meta.url));
 
+// latin-ext (š, ć, č) heeft een eigen naam nodig: Satori valt alleen per familie terug, niet per bestand
 const fonts = [
   ...['latin', 'latin-ext'].flatMap((subset) => [
-    { name: 'Newsreader', weight: 400, style: 'normal', data: lettertype('newsreader', `newsreader-${subset}-400-normal.woff`) },
-    { name: 'Newsreader', weight: 400, style: 'italic', data: lettertype('newsreader', `newsreader-${subset}-400-italic.woff`) },
-    { name: 'IBM Plex Mono', weight: 400, style: 'normal', data: lettertype('ibm-plex-mono', `ibm-plex-mono-${subset}-400-normal.woff`) },
-    { name: 'IBM Plex Mono', weight: 500, style: 'normal', data: lettertype('ibm-plex-mono', `ibm-plex-mono-${subset}-500-normal.woff`) },
+    { name: subset === 'latin' ? 'Newsreader' : 'Newsreader Ext', weight: 400, style: 'normal', data: lettertype('newsreader', `newsreader-${subset}-400-normal.woff`) },
+    { name: subset === 'latin' ? 'Newsreader' : 'Newsreader Ext', weight: 400, style: 'italic', data: lettertype('newsreader', `newsreader-${subset}-400-italic.woff`) },
+    { name: subset === 'latin' ? 'IBM Plex Mono' : 'IBM Plex Mono Ext', weight: 400, style: 'normal', data: lettertype('ibm-plex-mono', `ibm-plex-mono-${subset}-400-normal.woff`) },
+    { name: subset === 'latin' ? 'IBM Plex Mono' : 'IBM Plex Mono Ext', weight: 500, style: 'normal', data: lettertype('ibm-plex-mono', `ibm-plex-mono-${subset}-500-normal.woff`) },
   ]),
 ] as const;
 
@@ -203,7 +207,7 @@ function maatvoering(o: { label: string; titel: string; accent: string; tekst: s
 function beeld(o: { label: string; titel: string; accent: string; tekst: string; bijschrift: string; foto: string }) {
   const maat = maatvoering(o);
   const kopStijl: Stijl = {
-    fontFamily: 'Newsreader',
+    fontFamily: 'Newsreader, Newsreader Ext',
     fontWeight: 400,
     fontSize: maat.kop,
     lineHeight: 1.04,
@@ -221,7 +225,7 @@ function beeld(o: { label: string; titel: string; accent: string; tekst: string;
         padding: '80px 84px 0',
         backgroundColor: KLEUR.papier,
         color: KLEUR.inkt,
-        fontFamily: 'Newsreader',
+        fontFamily: 'Newsreader, Newsreader Ext',
       },
     },
     // Label met haarlijn
@@ -233,7 +237,7 @@ function beeld(o: { label: string; titel: string; accent: string; tekst: string;
               display: 'flex',
               paddingBottom: 22,
               borderBottom: `2px solid ${KLEUR.inkt}`,
-              fontFamily: 'IBM Plex Mono',
+              fontFamily: 'IBM Plex Mono, IBM Plex Mono Ext',
               fontWeight: 500,
               fontSize: 24,
               letterSpacing: '0.14em',
@@ -298,7 +302,7 @@ function beeld(o: { label: string; titel: string; accent: string; tekst: string;
               display: 'flex',
               gap: 14,
               padding: '18px 2px 24px',
-              fontFamily: 'IBM Plex Mono',
+              fontFamily: 'IBM Plex Mono, IBM Plex Mono Ext',
               fontSize: 21,
               lineHeight: 1.35,
               color: KLEUR.potlood,
@@ -318,7 +322,7 @@ function beeld(o: { label: string; titel: string; accent: string; tekst: string;
 // Geen slidenummer en geen tekst onderaan.
 function slide(o: { label: string; titel: string; accent: string; tekst: string; bijschrift: string; foto: string; nummer: string; fig: string }) {
   const kop = o.nummer ? 84 : regels(o.titel, 104, 0.47) + regels(o.accent, 104, 0.44) > 4 ? 88 : 104;
-  const kopStijl: Stijl = { fontFamily: 'Newsreader', fontWeight: 400, fontSize: kop, lineHeight: 1.06, letterSpacing: '-0.02em' };
+  const kopStijl: Stijl = { fontFamily: 'Newsreader, Newsreader Ext', fontWeight: 400, fontSize: kop, lineHeight: 1.06, letterSpacing: '-0.02em' };
   return h(
     'div',
     {
@@ -330,7 +334,7 @@ function slide(o: { label: string; titel: string; accent: string; tekst: string;
         padding: '88px 88px 0',
         backgroundColor: KLEUR.papier,
         color: KLEUR.inkt,
-        fontFamily: 'Newsreader',
+        fontFamily: 'Newsreader, Newsreader Ext',
       },
     },
     o.label
@@ -341,7 +345,7 @@ function slide(o: { label: string; titel: string; accent: string; tekst: string;
               display: 'flex',
               paddingBottom: 26,
               borderBottom: `2px solid ${KLEUR.inkt}`,
-              fontFamily: 'IBM Plex Mono',
+              fontFamily: 'IBM Plex Mono, IBM Plex Mono Ext',
               fontWeight: 500,
               fontSize: 24,
               letterSpacing: '0.12em',
@@ -355,7 +359,7 @@ function slide(o: { label: string; titel: string; accent: string; tekst: string;
     o.nummer
       ? h(
           'div',
-          { style: { display: 'flex', marginTop: 10, marginLeft: -6, fontFamily: 'Newsreader', fontStyle: 'italic', fontSize: 240, lineHeight: 1, color: KLEUR.rood } },
+          { style: { display: 'flex', marginTop: 10, marginLeft: -6, fontFamily: 'Newsreader, Newsreader Ext', fontStyle: 'italic', fontSize: 240, lineHeight: 1, color: KLEUR.rood } },
           o.nummer,
         )
       : null,
@@ -368,7 +372,8 @@ function slide(o: { label: string; titel: string; accent: string; tekst: string;
     o.tekst
       ? h('div', { style: { display: 'flex', marginTop: 22, maxWidth: 864, fontSize: o.nummer ? 40 : 38, lineHeight: 1.38, color: KLEUR.inktZacht } }, o.tekst)
       : null,
-    h(
+    o.foto
+      ? h(
       'div',
       { style: { display: 'flex', flexGrow: 1, flexShrink: 1, minHeight: 0, padding: '48px 0 88px' } },
       h(
@@ -381,9 +386,37 @@ function slide(o: { label: string; titel: string; accent: string; tekst: string;
         ),
         h(
           'div',
-          { style: { display: 'flex', gap: 14, padding: '18px 0 22px', fontFamily: 'IBM Plex Mono', fontSize: 22, lineHeight: 1.35, color: KLEUR.potlood } },
+          { style: { display: 'flex', gap: 14, padding: '18px 0 22px', fontFamily: 'IBM Plex Mono, IBM Plex Mono Ext', fontSize: 22, lineHeight: 1.35, color: KLEUR.potlood } },
           h('span', { style: { flexShrink: 0, fontWeight: 500, color: KLEUR.inkt } }, `Fig. ${o.fig || '1'}`),
           h('span', { style: { flexGrow: 1, flexShrink: 1, minWidth: 0 } }, o.bijschrift),
+        ),
+      ),
+    )
+      : null,
+  );
+}
+
+// Alle punten op één slide (dec. 2026, op verzoek van Stijn): alleen tekst, geen foto.
+function puntenSlide(o: { label: string; punten: { kop: string; tekst: string }[] }) {
+  const krap = o.punten.length > 3 || o.punten.some((p) => p.kop.length > 22);
+  return h(
+    'div',
+    { style: { width: BREEDTE, height: HOOGTE, display: 'flex', flexDirection: 'column', padding: '88px 88px 56px', backgroundColor: KLEUR.papier, color: KLEUR.inkt, fontFamily: 'Newsreader, Newsreader Ext' } },
+    h(
+      'div',
+      { style: { display: 'flex', paddingBottom: 26, borderBottom: `2px solid ${KLEUR.inkt}`, fontFamily: 'IBM Plex Mono, IBM Plex Mono Ext', fontWeight: 500, fontSize: 24, letterSpacing: '0.12em', textTransform: 'uppercase', color: KLEUR.olijf } },
+      o.label,
+    ),
+    ...o.punten.map((p, i) =>
+      h(
+        'div',
+        { style: { display: 'flex', flexGrow: 1, flexBasis: 0, alignItems: 'center', borderTop: i ? '1px solid #CFC8BA' : '0px solid #CFC8BA' } },
+        h('div', { style: { display: 'flex', flexShrink: 0, width: 220, fontStyle: 'italic', fontSize: krap ? 130 : 160, lineHeight: 1, color: KLEUR.rood } }, String(i + 1).padStart(2, '0')),
+        h(
+          'div',
+          { style: { display: 'flex', flexDirection: 'column', width: 684 } },
+          h('div', { style: { fontSize: krap ? 52 : 68, lineHeight: 1.06, letterSpacing: '-0.02em' } }, p.kop),
+          h('div', { style: { marginTop: 18, fontSize: krap ? 34 : 40, lineHeight: 1.36, color: KLEUR.inktZacht } }, p.tekst),
         ),
       ),
     ),
@@ -395,21 +428,31 @@ function slide(o: { label: string; titel: string; accent: string; tekst: string;
 export async function GET(request: Request): Promise<Response> {
   try {
     const params = new URL(request.url).searchParams;
+    const isSlide = params.get('stijl') === 'slide';
+    const punten = isSlide
+      ? params.getAll('punt').slice(0, 4).map((p) => {
+          const [kop = '', ...rest] = p.replace(/\s+/g, ' ').split('|');
+          return { kop: kop.trim().slice(0, 40), tekst: rest.join('|').trim().slice(0, 130) };
+        }).filter((p) => p.kop)
+      : [];
+    const fotoParam = (params.get('foto') ?? '').trim();
     const invoer = {
       label: veld(params, 'label', false),
-      titel: veld(params, 'titel', true),
+      titel: veld(params, 'titel', punten.length < 2),
       accent: veld(params, 'accent', false),
       tekst: veld(params, 'tekst', false),
-      bijschrift: veld(params, 'bijschrift', true),
+      bijschrift: veld(params, 'bijschrift', !isSlide || (!!fotoParam && punten.length < 2)),
     };
-    const fotoParam = (params.get('foto') ?? '').trim();
-    if (!fotoParam) throw new Fout(400, 'Parameter "foto" ontbreekt.');
-    const foto = await naarDataUri(await haalFoto(controleerFotoUrl(fotoParam)));
+    if (!fotoParam && !isSlide) throw new Fout(400, 'Parameter "foto" ontbreekt.');
+    const foto = fotoParam && punten.length < 2 ? await naarDataUri(await haalFoto(controleerFotoUrl(fotoParam))) : '';
 
-    const isSlide = params.get('stijl') === 'slide';
     const nummer = (params.get('nummer') ?? '').trim().slice(0, 3);
     const fig = (params.get('fig') ?? '1').replace(/[^0-9]/g, '').slice(0, 2) || '1';
-    const opmaak = isSlide ? slide({ ...invoer, foto, nummer, fig }) : beeld({ ...invoer, foto });
+    const opmaak = punten.length >= 2
+      ? puntenSlide({ label: invoer.label, punten })
+      : isSlide
+        ? slide({ ...invoer, foto, nummer, fig })
+        : beeld({ ...invoer, foto });
     const afbeelding = new ImageResponse(opmaak as never, {
       width: BREEDTE,
       height: HOOGTE,
