@@ -53,7 +53,7 @@ Wie zelf de kracht van Assyrtiko wil ervaren, hoeft niet meteen af te reizen naa
 - **Combineer met gerechten die hoger in de zuren zitten:** Deze wijn vraagt om gerechten met zuren en structuur. Denk aan gegrilde vis met citroen en olijfolie, verse schaal- en schelpdieren of geitenkaas. Vermijd zware, romige sauzen die de frisheid tenietdoen.
 - **Vergelijk stijlen naast elkaar:** Proef eens een Assyrtiko die uitsluitend op staal is opgevoed naast een variant met hout- of amforarijping. Je merkt direct hoe klei en hout de textuur verzachten zonder de zuren aan te tasten.
 
-Cherrypicken is heel belangrijk als je op wijnreis wilt naar Griekenland. Jammer genoeg is niet alles leuk om te bezoeken en zeker niet alle wijnen zijn van dezelfde kwaliteit. [Kreta](/wijnroutes/kreta) is een goed eiland om je wijnreis te laten beginnen, maar vergeet ook niet het schiereiland Lefkas.
+Cherrypicken is heel belangrijk als je op wijnreis wilt naar Griekenland. Jammer genoeg is niet alles leuk om te bezoeken en zeker niet alle wijnen zijn van dezelfde kwaliteit. [Kreta](/wijnroutes/kreta) is een goed eiland om je wijnreis te laten beginnen, maar vergeet ook niet het eiland Lefkas.
 
 Binnenkort deel ik meer over de reisconcepten naar Griekenland die momenteel op de tekentafel liggen.
 
